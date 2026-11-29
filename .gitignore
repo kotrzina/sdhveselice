@@ -51,3 +51,6 @@ yarn-error.log*
 
 /cypress/videos
 /cypress/screenshots
+
+# written by `next dev` for coding agents
+/AGENTS.md

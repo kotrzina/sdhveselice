@@ -1,0 +1,83 @@
+# Architecture
+
+Next.js 16 (pages router, Turbopack) with `output: "export"` (`next.config.js`): `next build` writes a fully
+static site to `out/`. No server, no API routes, no runtime data. React-Bootstrap for layout and components.
+All visible text is Czech.
+
+## Pages
+
+| URL | File | Data |
+|---|---|---|
+| `/` | `pages/index.tsx` | static history text + 3 newest articles (`ArticleBar`) + `EventsPanel` |
+| `/novinky/<n>/` | `pages/novinky/[page]/index.tsx` | all articles, newest first, 10 per page |
+| `/clanek/<slug>/` | `pages/clanek/[slug]/index.tsx` | one article |
+| `/akce/` | `pages/akce/index.tsx` | `data/events.ts` |
+| `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-08-11 (results of the 1996–2010 races) |
+| `/vybor/` | `pages/vybor/index.tsx` | committee members, hardcoded in `getStaticProps` |
+| `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
+
+Navigation lives in `components/Header/Header.tsx` (`NavItem` marks "Novinky" active on `/clanek/*` too).
+`trailingSlash: true`, so every page is `<path>/index.html` and internal links should end with `/`.
+
+## Articles
+
+- One file per article: `articles/ArticleYYYYMMDD.tsx`, exporting `class ArticleYYYYMMDD extends Article`
+  (`articles/Article.tsx`). The class must be named exactly like the file.
+- **Discovery is automatic.** `articles/ArticleList.tsx` loads every file matching `Article\d{8}.tsx` via
+  `require.context` (supported by Turbopack and webpack; type in `require-context.d.ts`). There is no list to
+  maintain. A file whose class name does not match fails the build with a clear error.
+- The filename date is only an identifier. Order and display use `getPublishDate()`. They usually match, but
+  an invitation rewritten into a report keeps its filename and gets a new publish date
+  (e.g. `Article20260417.tsx` is dated 2026-06-14).
+- `getSlug()` is the URL (`/clanek/<slug>/`) and must be unique. `getArticleBySlug()` throws on a miss, which
+  fails the build.
+- `getImage()` is the thumbnail on `/novinky/`; `getPreheader()` is the teaser on `/novinky/` and on the
+  homepage.
+
+### Rendering gotcha
+
+`pages/clanek/[slug]/index.tsx` renders `getContent()` with `renderToStaticMarkup` at build time and injects
+the HTML with `dangerouslySetInnerHTML`. So article content is **static HTML only**: no hooks, no state, no
+event handlers, no `next/link` behaviour (plain `<a>` is fine). Interactivity comes from outside:
+`components/Lightbox/Lightbox.tsx` attaches click handlers to every `.gallery img` in the article after mount.
+
+### Components usable inside articles
+
+- `components/Gallery/Gallery.tsx` — `<Gallery title="Fotky" srcs={[...]}/>`, 3 columns, uniform 3:2 tiles
+  (`.gallery img` in `styles/globals.css`: `object-fit: cover`, `object-position: 50% 30%`), lightbox on click.
+  Default title is `"Galerie:"`.
+- `components/Video/Video.tsx` — `<Video src="https://www.youtube.com/embed/<id>" title="Video:"/>`, 16:9 iframe.
+- Plain HTML: `<p>`, `<ul>`, `<strong>`, `<a href>`, `<h2>`, `<table>`, `<img>`.
+
+## Events calendar
+
+`data/events.ts` exports `events2026: EventItem[]` (`dateLabel`, `title`, `link | null`, ISO `date`). Used by
+`components/EventsPanel/EventsPanel.tsx` (homepage) and `pages/akce/index.tsx`. Past events are greyed out on
+the client (date compared after mount, so the static HTML shows nothing as past). The year is hardcoded in the
+export name and in headings; see [tasks/events-calendar.md](tasks/events-calendar.md).
+
+## Static files
+
+- `public/articles/` — article cover images (one per article, flat, `<event>_<year>.webp`).
+- `public/gallery/<event>_<year>/` — galleries: `1.webp … N.webp` + `thumb.webp` (used as the cover).
+- `public/vyrocni_zpravy/` — annual report PDFs.
+- `public/images/` — site images (background etc.).
+
+Older content is jpg/png; everything new is webp. Images are plain `<img>` / react-bootstrap `Image`, not
+`next/image` (the `imgix` loader in `next.config.js` is a dummy needed by static export).
+
+## Styling
+
+`styles/globals.css` holds CSS variables (colours, shadows) and shared classes (`.contentCard`, `.gallery`,
+`.articleContent`, `.tableWrapper`). Components use CSS Modules next to them. Fonts are self-hosted in
+`styles/fonts/`.
+
+## Tests
+
+Cypress e2e in `cypress/e2e/`, run against the built site (`yarn start:ci` = build + `serve out` on :3000):
+
+- `nav.cy.js` — menu active states, brand link.
+- `events.cy.js` — calendar on homepage and `/akce/`; **asserts concrete 2026 events**, so it changes with
+  the calendar.
+- `walkthrough.cy.js` — clicks through all race pages and **visits every article** from every `/novinky/`
+  page, checking it has an `<h1>`. A broken article shows up here.
