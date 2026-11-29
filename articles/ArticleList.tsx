@@ -1,4 +1,5 @@
 import {Article} from "./Article";
+import {Article20261129} from "./Article20261129";
 import {Article20261003} from "./Article20261003";
 import {Article20260531} from "./Article20260531";
 import {Article20260430} from "./Article20260430";
@@ -76,6 +77,7 @@ import {Article20130701} from "./Article20130701";
 
 const ArticleList: Array<Article> = [
     // add new article here
+    new Article20261129(),
     new Article20261003(),
     new Article20260531(),
     new Article20260516(),
