@@ -15,6 +15,7 @@ All visible text is Czech.
 | `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-08-11 (results of the 1996–2010 races) |
 | `/vybor/` | `pages/vybor/index.tsx` | committee members, hardcoded in `getStaticProps` |
 | `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
+| `/fotoarchiv/` | `pages/fotoarchiv/index.tsx` | how to register into the photo archive (Kukátko, `fotky.kotrzina.cz`); URL and Tomáš's contact hardcoded |
 
 Navigation lives in `components/Header/Header.tsx` (`NavItem` marks "Novinky" active on `/clanek/*` too).
 `trailingSlash: true`, so every page is `<path>/index.html` and internal links should end with `/`.

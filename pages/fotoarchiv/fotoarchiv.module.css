@@ -1,0 +1,41 @@
+.sectionTitle {
+    margin-top: 1.5rem;
+}
+
+.steps {
+    padding-left: 1.5rem;
+}
+
+.steps > li {
+    margin-bottom: 0.75rem;
+}
+
+.fields {
+    margin-top: 0.5rem;
+}
+
+.fields > li {
+    margin-bottom: 0.35rem;
+}
+
+.notice {
+    border-left: 4px solid var(--color-primary);
+    background: #fdf1eb;
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+}
+
+.contact {
+    max-width: 24rem;
+}
+
+h3.contactName {
+    font-size: 1.25rem;
+}
+
+.contactList {
+    padding-left: 0;
+    list-style: none;
+    margin-bottom: 0;
+}
