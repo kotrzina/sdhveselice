@@ -4,6 +4,7 @@ import {PhoneIcon} from '../../components/Icons/PhoneIcon';
 import css from './fotoarchiv.module.css';
 
 const registerUrl = 'https://fotky.kotrzina.cz/p/v/register';
+const helpUrl = 'https://fotky.kotrzina.cz/p/v/help';
 const contactName = 'Tomáš Kozák';
 const contactEmail = 'kozak@talko.cz';
 const contactPhone = 730996957;
@@ -76,6 +77,11 @@ const FotoarchivPage = () => {
                     <li>
                         <strong>Přihlaste se</strong> svým uživatelským jménem a heslem. Na přihlášení se dostanete
                         z registrační stránky odkazem „Zpět na přihlášení“.
+                    </li>
+                    <li>
+                        <strong>Projděte si nápovědu.</strong> Po prvním přihlášení doporučujeme začít
+                        v <a href={helpUrl}>nápovědě fotoarchivu</a> — najdete tam, jak fotky procházet,
+                        hledat a nahrávat.
                     </li>
                 </ol>
 
