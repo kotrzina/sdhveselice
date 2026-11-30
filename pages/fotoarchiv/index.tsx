@@ -23,8 +23,9 @@ const FotoarchivPage = () => {
                     podle návodu níže.
                 </p>
                 <p>
-                    Registrovaní uživatelé dostávají <strong>pouze práva na čtení</strong>: fotky můžete
-                    prohlížet, ale nemůžete je nahrávat ani upravovat.
+                    Registrovaní uživatelé dostávají <strong>práva na čtení</strong>: fotky můžete prohlížet,
+                    komentovat a nahrávat nové, ale nemůžete upravovat ty stávající (popisky, data, lidi na
+                    fotkách, alba).
                 </p>
 
                 <div className={css.ctaWrap}>
@@ -70,7 +71,7 @@ const FotoarchivPage = () => {
                     <li>
                         <strong>Počkejte na schválení.</strong> Každou registraci schvaluje ručně Tomáš Kozák,
                         takže se hned po registraci ještě nepřihlásíte. Jakmile je účet schválený, přijde vám
-                        e-mail. Účet bude mít pouze práva na čtení.
+                        e-mail. Účet bude mít práva na čtení a nahrávání fotek.
                     </li>
                     <li>
                         <strong>Přihlaste se</strong> svým uživatelským jménem a heslem. Na přihlášení se dostanete
