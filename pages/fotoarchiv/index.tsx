@@ -3,7 +3,6 @@ import {EmailIcon} from '../../components/Icons/EmailIcon';
 import {PhoneIcon} from '../../components/Icons/PhoneIcon';
 import css from './fotoarchiv.module.css';
 
-const archiveUrl = 'https://fotky.kotrzina.cz';
 const registerUrl = 'https://fotky.kotrzina.cz/p/v/register';
 const contactName = 'Tomáš Kozák';
 const contactEmail = 'kozak@talko.cz';
@@ -19,10 +18,18 @@ const FotoarchivPage = () => {
             <div className={'contentCard'}>
                 <h1>Fotoarchiv</h1>
                 <p>
-                    Fotky z Veselice a z akcí našeho sboru shromažďujeme v online fotoarchivu na
-                    adrese <a href={archiveUrl}>fotky.kotrzina.cz</a>. Archiv není veřejný — prohlížet ho
-                    mohou jen registrovaní uživatelé. Pokud se chcete přidat, postupujte podle návodu níže.
+                    Fotky z Veselice a z akcí našeho sboru shromažďujeme v online fotoarchivu. Archiv není
+                    veřejný — prohlížet ho mohou jen registrovaní uživatelé. Pokud se chcete přidat, postupujte
+                    podle návodu níže.
                 </p>
+                <p>
+                    Registrovaní uživatelé dostávají <strong>pouze práva na čtení</strong>: fotky můžete
+                    prohlížet, ale nemůžete je nahrávat ani upravovat.
+                </p>
+
+                <div className={css.ctaWrap}>
+                    <a href={registerUrl} className={css.cta}>Zaregistrovat se do fotoarchivu</a>
+                </div>
 
                 <h2 className={css.sectionTitle}>Jak se zaregistrovat</h2>
                 <ol className={css.steps}>
@@ -63,11 +70,11 @@ const FotoarchivPage = () => {
                     <li>
                         <strong>Počkejte na schválení.</strong> Každou registraci schvaluje ručně Tomáš Kozák,
                         takže se hned po registraci ještě nepřihlásíte. Jakmile je účet schválený, přijde vám
-                        e-mail.
+                        e-mail. Účet bude mít pouze práva na čtení.
                     </li>
                     <li>
-                        <strong>Přihlaste se</strong> na <a href={archiveUrl}>fotky.kotrzina.cz</a> svým
-                        uživatelským jménem a heslem.
+                        <strong>Přihlaste se</strong> svým uživatelským jménem a heslem. Na přihlášení se dostanete
+                        z registrační stránky odkazem „Zpět na přihlášení“.
                     </li>
                 </ol>
 
