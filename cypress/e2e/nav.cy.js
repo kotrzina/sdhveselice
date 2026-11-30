@@ -11,6 +11,7 @@ describe('navigation', () => {
             'Závody',
             'Kontakty',
             'Kalendář',
+            'Fotoarchiv',
         ]
 
         navs.map(nav => {
@@ -28,6 +29,7 @@ describe('navigation', () => {
         testNav('Závody', false)
         testNav('Kontakty', false)
         testNav('Kalendář', false)
+        testNav('Fotoarchiv', false)
     })
 
     it('test brand link', () => {
