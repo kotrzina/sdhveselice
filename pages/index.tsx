@@ -62,7 +62,7 @@ const Home = (props: Props) => {
                         V současné době, kdy hasičská tématika ustupuje do pozadí, se sbor snaží pořádat i jiné sportovní či
                         kulturní akce. Za zmínku stoji běžecké závody <a href={"https://lesempolem.cz"}
                                                                          target={"_blank"}>Lesempolem</a>, které v letech
-                        2021 a 2023 byly oficiálním závodem mistrovství české republiky v ultramaratonu.
+                        2021 a 2023 byly oficiálním závodem mistrovství České republiky v ultramaratonu.
                     </p>
                 </div>
             </Col>

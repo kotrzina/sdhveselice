@@ -11,7 +11,7 @@ export const Footer = () => {
     const usefulLinks: Array<Link> = [
         {title: 'Běžecké závody Lesempolem', href: 'https://lesempolem.cz'},
         {title: 'Obec Vavřinec', href: 'https://vavrinec.cz'},
-        {title: 'Zdrojové kody - Github', href: 'https://github.com/kotrzina/sdhveselice'},
+        {title: 'Zdrojové kódy – GitHub', href: 'https://github.com/kotrzina/sdhveselice'},
     ]
 
     const nearSdh: Array<Link> = [

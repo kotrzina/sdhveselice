@@ -18,7 +18,7 @@ const Races = () => {
                     <p>
                         Od roku 1996 do roku 2010 pořádal sbor dobrovolných hasičů z Veselice závody v požárním sportu družstev.
                         Konkrétní disciplínou byl požární útok.
-                        Některé z ročníků byly dokonce zařazenydo prestižní soutěže Velké ceny Blanenska v požárním útoku.
+                        Některé z ročníků byly dokonce zařazeny do prestižní soutěže Velké ceny Blanenska v požárním útoku.
                     </p>
 
                     <h2>Výsledky jednotlivých ročníků:</h2>

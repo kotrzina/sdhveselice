@@ -47,7 +47,7 @@ export class Article20230430 extends Article {
                     <li><strong>15:00</strong> - seskok parašutistů</li>
                     <li><strong>15:30</strong> - Lesempolem - vyhlášení výsledků</li>
                     <li><strong>16:00</strong> - koncert Ravenhard - rockové odpoledne</li>
-                    <li><strong>21:00</strong> - taneční zabava se skupinou Styl</li>
+                    <li><strong>21:00</strong> - taneční zábava se skupinou Styl</li>
                 </ul>
 
                 <h3>Facebook:</h3>

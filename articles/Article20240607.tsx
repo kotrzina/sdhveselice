@@ -13,7 +13,7 @@ export class Article20240607 extends Article {
     }
 
     getImage(): string {
-        return "/articles/pout_2014.jpg"
+        return "/articles/pout_2024.webp"
     }
 
     getPreheader(): string | null {

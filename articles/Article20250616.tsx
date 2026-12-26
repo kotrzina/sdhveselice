@@ -17,14 +17,14 @@ export class Article20250616 extends Article {
     }
 
     getPreheader(): string | null {
-        return "Dne 16. a 17. června 2025 se konala tradiční pout ve Veselici."
+        return "Ve dnech 14. a 15. června 2025 se konala tradiční pouť ve Veselici."
     }
 
     getContent(): ReactElement {
         return (
             <>
                 <p>
-                    Dne 16. a 17. června 2025 se konala tradiční pout ve Veselici. Program byl následující:
+                    Ve dnech 14. a 15. června 2025 se konala tradiční pouť ve Veselici. Program byl následující:
 
                     <ul>
                         <li><strong>Sobota</strong></li>
