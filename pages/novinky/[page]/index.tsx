@@ -1,22 +1,32 @@
 import * as React from 'react';
-import {getArticles} from "../../../articles/ArticleList";
+import {getArticles, isRaceArticle} from "../../../articles/ArticleList";
+import {type ArticleDate as ArticleDateValue, formatArticleDate} from "../../../articles/articleDate";
+import {ArticleDate} from "../../../components/ArticleDate/ArticleDate";
 import Link from "next/link"
 import {Col, Image, Pagination, Row} from 'react-bootstrap';
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import listStyle from './pageList.module.css'
-import {Article} from "../../../articles/Article";
 import Head from "next/head";
 
 const itemsPerPage = 10
 
+type ArticleListItem = {
+    title: string
+    slug: string
+    image: string
+    preheader: string | null
+    date: ArticleDateValue | null
+}
+
 type Props = {
     page: number
     pagesCount: number
+    articles: Array<ArticleListItem>
 };
 
 const ArticleListPage = (props: Props) => {
-    function getArticleLink(article: Article): string {
-        return '/clanek/' + article.getSlug() + '/'
+    function getArticleLink(article: ArticleListItem): string {
+        return '/clanek/' + article.slug + '/'
     }
 
     return <>
@@ -27,20 +37,21 @@ const ArticleListPage = (props: Props) => {
                 </Head>
                 <h1>Novinky</h1>
                 <div>
-                    {getArticles().slice((props.page - 1) * itemsPerPage, props.page * itemsPerPage).map((article, k) => {
+                    {props.articles.map((article, k) => {
                         return (
                             <div key={k} className={listStyle.article}>
                                 <Row>
                                     <Col lg={4}>
                                         <Link href={getArticleLink(article)} passHref>
-                                            <Image alt={"Ilustrační obrázek pro " + article.getTitle()} src={article.getImage()} thumbnail width={"100%"}/>
+                                            <Image alt={"Ilustrační obrázek pro " + article.title} src={article.image} thumbnail width={"100%"}/>
                                         </Link>
                                     </Col>
                                     <Col lg={8}>
                                         <Link href={getArticleLink(article)}>
-                                            <h2>{article.getTitle()}</h2>
+                                            <h2>{article.title}</h2>
                                         </Link>
-                                        <p>{article.getPreheader()}</p>
+                                        <ArticleDate date={article.date}/>
+                                        <p>{article.preheader}</p>
                                     </Col>
                                 </Row>
                             </div>
@@ -54,7 +65,7 @@ const ArticleListPage = (props: Props) => {
                 <Pagination id={'pag'}>
                     {Array.from({length: props.pagesCount}, (v, k) => k + 1).map(ia => {
                         return (
-                            <Pagination.Item key={ia} as={Link} href={'/novinky/' + ia + '/'} active={ia == props.page}>
+                            <Pagination.Item key={ia} as={Link} href={'/novinky/' + ia + '/'} active={ia === props.page}>
                                 {ia}
                             </Pagination.Item>
                         );
@@ -75,12 +86,22 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
         throw new Error("could not find context parameters")
     }
 
-    const {page} = context.params
+    const page = Number(context.params.page)
+    const articles = getArticles().slice((page - 1) * itemsPerPage, page * itemsPerPage).map(article => {
+        return {
+            title: article.getTitle(),
+            slug: article.getSlug(),
+            image: article.getImage(),
+            preheader: article.getPreheader(),
+            date: isRaceArticle(article) ? null : formatArticleDate(article.getPublishDate()),
+        }
+    })
 
     return {
         props: {
-            page: page as unknown as number,
+            page: page,
             pagesCount: calculatePagesCount(),
+            articles: articles,
         },
     }
 }

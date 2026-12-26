@@ -1,11 +1,14 @@
 import * as React from 'react';
 import css from "./homepage.module.css";
 import Link from "next/link";
+import type {ArticleDate as ArticleDateValue} from "../../articles/articleDate";
+import {ArticleDate} from "../ArticleDate/ArticleDate";
 
 type ArticleListItem = {
     title: string
     slug: string
     preheader: string | null
+    date: ArticleDateValue | null
 }
 
 type Props = {
@@ -22,6 +25,7 @@ export const ArticleBar = (props: Props) => {
                         <h3>
                             <Link href={"/clanek/" + article.slug + "/"}>{article.title}</Link>
                         </h3>
+                        <ArticleDate date={article.date}/>
                         <p>{article.preheader}</p>
                     </div>
                 )

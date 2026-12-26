@@ -1,14 +1,17 @@
-import {getArticleBySlug, getArticles} from "../../../articles/ArticleList";
+import {getArticleBySlug, getArticles, isRaceArticle} from "../../../articles/ArticleList";
+import {type ArticleDate as ArticleDateValue, formatArticleDate} from "../../../articles/articleDate";
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import {Col, Row} from "react-bootstrap";
 import Head from "next/head";
 import * as React from "react";
 import {useRef} from "react";
 import Lightbox from "../../../components/Lightbox/Lightbox";
+import {ArticleDate} from "../../../components/ArticleDate/ArticleDate";
 
 
 type Props = {
     title: string
+    date: ArticleDateValue | null
     content: string
 };
 
@@ -23,6 +26,7 @@ const ArticlePage = (props: Props) => {
             <Row>
                 <Col lg={12}>
                     <h1>{props.title}</h1>
+                    <ArticleDate date={props.date}/>
                 </Col>
             </Row>
             <Row>
@@ -55,6 +59,7 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
     return {
         props: {
             title: article.getTitle(),
+            date: isRaceArticle(article) ? null : formatArticleDate(article.getPublishDate()),
             content: renderedContent,
         },
     }

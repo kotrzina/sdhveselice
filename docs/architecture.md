@@ -45,8 +45,14 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - The filename date is only an identifier. Order and display use `getPublishDate()`. They usually match, but
   an invitation rewritten into a report keeps its filename and gets a new publish date
   (e.g. `Article20260417.tsx` is dated 2026-06-14).
+- **The publish date is visible** on the homepage, on `/novinky/` and under the article's `<h1>`:
+  `formatArticleDate()` (`articles/articleDate.ts`) makes `{iso, label}` in `getStaticProps` and
+  `components/ArticleDate/ArticleDate.tsx` renders it as `<time>`. Race articles (`isRaceArticle()`) have artificial
+  dates that only set their order, so their pages pass `date: null` and show none.
 - `getSlug()` is the URL (`/clanek/<slug>/`) and must be unique; a duplicate fails the build
   (`duplicate article slug "…"`). `getArticleBySlug()` throws on a miss, which fails the build too.
+- **Use `ArticleList.tsx` only in `getStaticProps`/`getStaticPaths`** and pass plain objects to the component.
+  Calling `getArticles()` in a component ships the code of all articles to the browser.
 - `getImage()` is the thumbnail on `/novinky/`; `getPreheader()` is the teaser on `/novinky/` and on the
   homepage.
 
@@ -95,6 +101,7 @@ Older content is jpg/png; everything new is webp. Images are plain `<img>` / rea
 Cypress e2e in `cypress/e2e/`, run against the built site (`yarn start:ci` = build + `serve out` on :3000):
 
 - `nav.cy.js` — menu active states, brand link, one-line menu at 1200 px, hamburger at 1000 px, 404 page.
+- `dates.cy.js` — publish date on an article and in the news list, no date on a race article.
 - `events.cy.js` — calendar on homepage and `/akce/`; **asserts concrete 2026 events**, so it changes with
   the calendar.
 - `walkthrough.cy.js` — clicks through all race pages and **visits every article** from every `/novinky/`

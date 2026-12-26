@@ -35,7 +35,8 @@ export class Article20261003 extends Article {
 }
 ```
 
-- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here.
+- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here, and the date
+  is visible on the site (homepage, `/novinky/`, under the article title), so check it in the built page.
 - Slug: lowercase ASCII, no diacritics, words joined by `-`, usually ends with the year
   (`paleni-carodejnic-2026`, `valna-hromada-za-rok-2025`). Never change the slug of a published article —
   the calendar, other articles and outside links point to it.

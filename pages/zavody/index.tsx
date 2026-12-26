@@ -3,8 +3,16 @@ import {getRacesArticles} from "../../articles/ArticleList";
 import {Col, Row} from "react-bootstrap";
 import Link from "next/link"
 import Head from "next/head";
+import {GetStaticPropsResult} from "next";
 
-const Races = () => {
+type Props = {
+    articles: Array<{
+        title: string
+        slug: string
+    }>
+}
+
+const Races = (props: Props) => {
     return (
         <Row>
             <Col lg={12}>
@@ -23,11 +31,11 @@ const Races = () => {
 
                     <h2>Výsledky jednotlivých ročníků:</h2>
                     <ul>
-                        {getRacesArticles().map((article, idx) => {
+                        {props.articles.map((article, idx) => {
                             return (
                                 <li key={idx}>
-                                    <Link href={"/clanek/" + article.getSlug() + "/"}>
-                                        {article.getTitle()}
+                                    <Link href={"/clanek/" + article.slug + "/"}>
+                                        {article.title}
                                     </Link>
                                 </li>
                             );
@@ -40,3 +48,18 @@ const Races = () => {
 };
 
 export default Races
+
+export async function getStaticProps(): Promise<GetStaticPropsResult<Props>> {
+    const articles = getRacesArticles().map(article => {
+        return {
+            title: article.getTitle(),
+            slug: article.getSlug(),
+        }
+    })
+
+    return {
+        props: {
+            articles: articles,
+        },
+    }
+}
