@@ -27,7 +27,7 @@ export class Article20150204 extends Article {
                     tak i velké účastníky!
                 </p>
 
-                <img width="100%" src="/articles/pozvanka-ostatky-2015.png" alt="Pozvánka na ostatky"/>
+                <img width="100%" src="/articles/pozvanka-ostatky-2015.webp" alt="Pozvánka na ostatky"/>
             </>
         )
     }

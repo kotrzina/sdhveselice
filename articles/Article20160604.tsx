@@ -34,7 +34,7 @@ export class Article20160604 extends Article {
                 <p><strong>Potvrď svoji účast v <a href="https://www.facebook.com/events/1314269458588593/?active_tab=highlights"
                                                    target="_blank" title="Akce na Facebooku">události na Facebooku</a></strong></p>
                 <br/>
-                <img width="100%" src="/articles/plakat-pout-2016.png" alt="Pozvánka na Pouť"/>
+                <img width="100%" src="/articles/plakat-pout-2016.webp" alt="Pozvánka na Pouť"/>
 
 
             </>
