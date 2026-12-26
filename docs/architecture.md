@@ -58,7 +58,8 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - **Discovery is automatic.** `articles/ArticleList.tsx` loads every file matching `Article\d{8}.tsx` via
   `require.context` (supported by Turbopack and webpack; type in `require-context.d.ts`). There is no list to
   maintain. A file whose class name does not match fails the build with a clear error.
-- The filename date is only an identifier. Order and display use `getPublishDate()`. They usually match, but
+- The filename date is only an identifier. Order and display use `getPublishDate()`. They often match, but
+  an invitation is dated by the event itself, not by the day it was published, and
   an invitation rewritten into a report keeps its filename and gets a new publish date
   (e.g. `Article20260417.tsx` is dated 2026-06-14).
 - **The publish date is visible** on the homepage, on `/novinky/` and under the article's `<h1>`:

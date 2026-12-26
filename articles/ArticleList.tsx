@@ -28,7 +28,8 @@ ArticleList.forEach(article => {
  * Returns articles sorted by publish date, newest first
  */
 export function getArticles(): Array<Article> {
-    return [...ArticleList].sort((a, b) => b.getPublishDate().getTime() - a.getPublishDate().getTime());
+    // reversed first: on equal dates the later file wins, so a report comes before its invitation
+    return [...ArticleList].reverse().sort((a, b) => b.getPublishDate().getTime() - a.getPublishDate().getTime());
 }
 
 /**
