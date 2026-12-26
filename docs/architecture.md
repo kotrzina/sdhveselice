@@ -35,7 +35,7 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - The year in the footer is the build year (`BUILD_YEAR` from `next.config.js`) in the static HTML and the visitor's
   current year after hydration (`useToday`).
 
-## Page head and share previews
+## Page head, share previews and sitemap
 
 - Every page renders `<Seo title description path …/>` (`components/Seo/Seo.tsx`) exactly once instead of its own
   `<Head>`. It writes the title, description, canonical URL and the Open Graph and Twitter tags used for previews of
@@ -45,6 +45,11 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - Articles use `getImage()`, `getPreheader()` as the description and the publish date as `article:published_time`
   (omitted for race articles). `getDescription()` in `pages/clanek/[slug]/index.tsx` makes a sentence from the title
   when the preheader is empty.
+- After `next build`, `yarn build` runs two scripts over `out/` (shared code in `scripts/out-pages.mjs`, which has its
+  own copy of `SITE_URL`): `scripts/sitemap.mjs` writes `out/sitemap.xml` with every page except the 404, and
+  `scripts/check-seo.mjs` fails the build when a page lacks one of these tags, its share image does not exist or two
+  pages have the same title. A new page gets into the sitemap on its own.
+- `public/robots.txt` points to the sitemap.
 
 ## Articles
 

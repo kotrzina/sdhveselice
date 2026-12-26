@@ -35,7 +35,10 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
   fail it too.
 - `corepack yarn check:images` — every referenced image exists and is at most 400 kB, see
   [tasks/photos.md](tasks/photos.md).
-- `corepack yarn build` — must pass; prints the generated routes. Type errors fail it.
+- `corepack yarn build` — must pass. Three steps: `next build` (prints the generated routes; type errors fail it),
+  `scripts/sitemap.mjs` (writes `out/sitemap.xml`, prints the number of URLs) and `scripts/check-seo.mjs` (title,
+  description, canonical URL and share image of every page). They are chained in the `build` script because Yarn 4 does
+  not run `postbuild` hooks; plain `npx next build` skips the last two.
 - `corepack yarn dev` — dev server on :3000 (pick another port with `npx next dev -p <port>` if taken).
 - Cypress works locally. Serve the finished build in the background on a free port, wait until it answers, and
   run only the relevant specs; stop the server afterwards:

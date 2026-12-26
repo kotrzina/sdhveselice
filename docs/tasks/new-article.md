@@ -26,7 +26,7 @@ import {ReactElement} from "react";
 import {Gallery} from "../components/Gallery/Gallery";   // only if used
 
 export class Article20261003 extends Article {
-    getTitle(): string { return "Strašidelný les 2026" }            // h1 + <title>
+    getTitle(): string { return "Strašidelný les 2026" }            // h1 + <title>, unique
     getSlug(): string { return "strasidelny-les-2026" }             // /clanek/<slug>/, unique
     getImage(): string { return "/gallery/strasidelny_les_2026/thumb.webp" }  // thumbnail on /novinky/ + share preview
     getPreheader(): string | null { return "V sobotu 3. října 2026 …" }      // teaser, 1–2 sentences
@@ -43,6 +43,7 @@ export class Article20261003 extends Article {
 - Preheader: complete sentence(s) with date and place; it is what people see in the list, in the preview of a shared
   link (Facebook, WhatsApp) and in search results. Don't leave it empty.
 - Image: also the picture in the preview of a shared link.
+- Title: two articles with the same title fail the build (`scripts/check-seo.mjs`), so add the year.
 
 ## Content conventions
 
