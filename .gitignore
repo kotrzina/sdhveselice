@@ -54,3 +54,6 @@ yarn-error.log*
 
 # written by `next dev` for coding agents
 /AGENTS.md
+
+# task specs written by Botka
+/docs/specs/
