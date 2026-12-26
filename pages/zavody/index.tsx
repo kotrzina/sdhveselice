@@ -26,7 +26,7 @@ const Races = () => {
                         {getRacesArticles().map((article, idx) => {
                             return (
                                 <li key={idx}>
-                                    <Link href={"/clanek/" + article.getSlug()} legacyBehavior>
+                                    <Link href={"/clanek/" + article.getSlug() + "/"}>
                                         {article.getTitle()}
                                     </Link>
                                 </li>

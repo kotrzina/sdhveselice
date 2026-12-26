@@ -14,7 +14,8 @@ export const NavItem = (props: Props) => {
     const router = useRouter()
 
     function isActive(link: string): boolean {
-        if (link === router.route) {
+        // router.route has no trailing slash, the links do
+        if (link.replace(/\/$/, '') === router.route) {
             return true
         }
         if (link.includes('novinky') && router.route.includes('novinky')) {
@@ -36,9 +37,17 @@ export const NavItem = (props: Props) => {
         return css.none
     }
 
+    const active = isActive(props.link)
+
     return (
-        <Link href={props.link} passHref legacyBehavior>
-            <Nav.Link className={getClassName(props.link)} active={isActive(props.link)}>{props.title}</Nav.Link>
-        </Link>
+        <Nav.Link
+            as={Link}
+            href={props.link}
+            className={getClassName(props.link)}
+            active={active}
+            aria-current={active ? 'page' : undefined}
+        >
+            {props.title}
+        </Nav.Link>
     );
 };

@@ -17,8 +17,12 @@ All visible text is Czech.
 | `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
 | `/fotoarchiv/` | `pages/fotoarchiv/index.tsx` | how to register into the photo archive (Kukátko, `fotky.kotrzina.cz`); URL and Tomáš's contact hardcoded |
 
-Navigation lives in `components/Header/Header.tsx` (`NavItem` marks "Novinky" active on `/clanek/*` too).
-`trailingSlash: true`, so every page is `<path>/index.html` and internal links should end with `/`.
+Navigation lives in `components/Header/Header.tsx`. `NavItem` marks the active item (class `active` and
+`aria-current="page"`); "Novinky" is active on `/clanek/*` too. The menu is on one line from 1200 px (`expand="xl"`)
+and collapses under the hamburger below that; the media query in `Header.module.css` must match. Another or a longer
+item may not fit at 1200 px (`nav.cy.js` checks it).
+
+`trailingSlash: true`, so every page is `<path>/index.html` and internal links must end with `/`.
 
 ## Articles
 
@@ -78,7 +82,7 @@ Older content is jpg/png; everything new is webp. Images are plain `<img>` / rea
 
 Cypress e2e in `cypress/e2e/`, run against the built site (`yarn start:ci` = build + `serve out` on :3000):
 
-- `nav.cy.js` — menu active states, brand link.
+- `nav.cy.js` — menu active states, brand link, one-line menu at 1200 px, hamburger at 1000 px.
 - `events.cy.js` — calendar on homepage and `/akce/`; **asserts concrete 2026 events**, so it changes with
   the calendar.
 - `walkthrough.cy.js` — clicks through all race pages and **visits every article** from every `/novinky/`

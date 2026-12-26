@@ -16,7 +16,7 @@ type Props = {
 
 const ArticleListPage = (props: Props) => {
     function getArticleLink(article: Article): string {
-        return '/clanek/' + article.getSlug()
+        return '/clanek/' + article.getSlug() + '/'
     }
 
     return <>
@@ -54,9 +54,9 @@ const ArticleListPage = (props: Props) => {
                 <Pagination id={'pag'}>
                     {Array.from({length: props.pagesCount}, (v, k) => k + 1).map(ia => {
                         return (
-                            <Link key={ia} href={'/novinky/' + ia} passHref legacyBehavior>
-                                <Pagination.Item active={ia == props.page}>{ia}</Pagination.Item>
-                            </Link>
+                            <Pagination.Item key={ia} as={Link} href={'/novinky/' + ia + '/'} active={ia == props.page}>
+                                {ia}
+                            </Pagination.Item>
                         );
                     })}
                 </Pagination>
