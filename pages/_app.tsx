@@ -14,11 +14,11 @@ function MyApp({Component, pageProps}: AppProps) {
                 <meta name="theme-color" content="#8a3815" />
             </Head>
             <Header/>
-            <div className={'main'}>
+            <main className={'main'}>
                 <Container>
                     <Component {...pageProps} />
                 </Container>
-            </div>
+            </main>
             <Footer/>
         </>
     )

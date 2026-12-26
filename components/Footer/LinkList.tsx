@@ -13,7 +13,7 @@ type Props = {
 export const LinkList = (props: Props) => {
     return (
         <>
-            <h4>{props.title}</h4>
+            <h2>{props.title}</h2>
             <ul>
                 {props.links.map((link, idx) => {
                     return (

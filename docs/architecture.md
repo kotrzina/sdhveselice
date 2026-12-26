@@ -16,6 +16,7 @@ All visible text is Czech.
 | `/vybor/` | `pages/vybor/index.tsx` | committee members, hardcoded in `getStaticProps` |
 | `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
 | `/fotoarchiv/` | `pages/fotoarchiv/index.tsx` | how to register into the photo archive (Kukátko, `fotky.kotrzina.cz`); URL and Tomáš's contact hardcoded |
+| any unknown URL | `pages/404.tsx` | static; exported as `out/404.html`, which Cloudflare Pages serves with status 404 |
 
 Navigation lives in `components/Header/Header.tsx`. `NavItem` marks the active item (class `active` and
 `aria-current="page"`); "Novinky" is active on `/clanek/*` too. The menu is on one line from 1200 px (`expand="xl"`)
@@ -23,6 +24,16 @@ and collapses under the hamburger below that; the media query in `Header.module.
 item may not fit at 1200 px (`nav.cy.js` checks it).
 
 `trailingSlash: true`, so every page is `<path>/index.html` and internal links must end with `/`.
+
+`public/_redirects` (Cloudflare Pages format, copied to `out/`) sends `/novinky` and `/clanek`, which have no page of
+their own, to `/novinky/1/`. Local `serve out` ignores this file.
+
+## Page shell
+
+- `pages/_document.tsx` sets `<html lang="cs">`.
+- `pages/_app.tsx` wraps every page in `Header`, `<main class="main">` and `Footer` (`<footer>`).
+- The year in the footer is the build year (`BUILD_YEAR` from `next.config.js`) in the static HTML and the visitor's
+  current year after hydration (`useToday`).
 
 ## Articles
 
@@ -82,7 +93,7 @@ Older content is jpg/png; everything new is webp. Images are plain `<img>` / rea
 
 Cypress e2e in `cypress/e2e/`, run against the built site (`yarn start:ci` = build + `serve out` on :3000):
 
-- `nav.cy.js` — menu active states, brand link, one-line menu at 1200 px, hamburger at 1000 px.
+- `nav.cy.js` — menu active states, brand link, one-line menu at 1200 px, hamburger at 1000 px, 404 page.
 - `events.cy.js` — calendar on homepage and `/akce/`; **asserts concrete 2026 events**, so it changes with
   the calendar.
 - `walkthrough.cy.js` — clicks through all race pages and **visits every article** from every `/novinky/`

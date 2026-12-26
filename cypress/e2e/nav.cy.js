@@ -64,4 +64,9 @@ describe('navigation', () => {
         cy.get('.navbar-toggler').should('be.visible').click()
         cy.contains('.navbar-nav a', 'Kontakty').should('be.visible')
     })
+
+    it('shows the Czech 404 page for an unknown URL', () => {
+        cy.visit('/neexistuje/', {failOnStatusCode: false})
+        cy.get('h1').should('have.text', 'Stránka nenalezena')
+    })
 })

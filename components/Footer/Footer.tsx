@@ -2,6 +2,7 @@ import * as React from 'react';
 import {Col, Container, Row} from "react-bootstrap";
 import footerStyles from "./footer.module.css"
 import {Link, LinkList} from './LinkList';
+import {useToday} from '../../hooks/useToday';
 
 export const Footer = () => {
 
@@ -18,24 +19,22 @@ export const Footer = () => {
         {title: 'SDH Šošuvka', href: 'http://sdh.sosuvka.cz/'},
     ]
 
-    function getYear(): number {
-        const now = new Date()
-        return now.getFullYear()
-    }
+    // The static HTML and the first client render show the build year; the visitor's year follows after hydration.
+    const year = useToday()?.slice(0, 4) ?? process.env.BUILD_YEAR
 
     return (
-        <div className={footerStyles.footer}>
+        <footer className={footerStyles.footer}>
             <Container>
                 <Row>
                     <Col lg={4}>
-                        <h4>Kontakty</h4>
+                        <h2>Kontakty</h2>
                         <div className={footerStyles.copy}>
                             <p>
                                 Sbor dobrovolných hasičů Veselice
                                 <br/>
                                 email: <a href={'mailto:' + sdhEmail}>{sdhEmail}</a>
                                 <br/>
-                                &copy; SDH Veselice 1921 - {getYear()}
+                                &copy; SDH Veselice 1921 - {year}
                             </p>
                         </div>
                     </Col>
@@ -47,6 +46,6 @@ export const Footer = () => {
                     </Col>
                 </Row>
             </Container>
-        </div>
+        </footer>
     );
 };
