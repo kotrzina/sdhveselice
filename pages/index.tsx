@@ -5,7 +5,7 @@ import {EventsPanel} from "../components/EventsPanel/EventsPanel";
 import {GetStaticPropsResult} from "next";
 import {getArticles, isRaceArticle} from "../articles/ArticleList";
 import {type ArticleDate, formatArticleDate} from "../articles/articleDate";
-import Head from "next/head";
+import {Seo} from "../components/Seo/Seo";
 import Link from "next/link";
 
 
@@ -24,9 +24,11 @@ const Home = (props: Props) => {
     return (
         <Row>
             <Col lg={8}>
-                <Head>
-                    <title>SDH Veselice</title>
-                </Head>
+                <Seo
+                    title="SDH Veselice"
+                    description="Oficiální stránky Sboru dobrovolných hasičů Veselice. Novinky, kalendář akcí, historie sboru a kontakty."
+                    path="/"
+                />
 
                 <div className={'contentCard'}>
                     <h1>SDH Veselice</h1>

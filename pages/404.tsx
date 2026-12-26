@@ -1,12 +1,14 @@
-import Head from 'next/head';
+import {Seo} from '../components/Seo/Seo';
 import Link from 'next/link';
 
 const NotFoundPage = () => {
     return (
         <>
-            <Head>
-                <title>Stránka nenalezena | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Stránka nenalezena | SDH Veselice"
+                description="Stránka nebyla nalezena."
+                path={null}
+            />
             <div className={'contentCard'}>
                 <h1>Stránka nenalezena</h1>
                 <p>Tahle stránka neexistuje, nebo se přestěhovala jinam.</p>

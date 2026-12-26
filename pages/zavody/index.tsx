@@ -2,7 +2,7 @@ import * as React from 'react';
 import {getRacesArticles} from "../../articles/ArticleList";
 import {Col, Row} from "react-bootstrap";
 import Link from "next/link"
-import Head from "next/head";
+import {Seo} from "../../components/Seo/Seo";
 import {GetStaticPropsResult} from "next";
 
 type Props = {
@@ -16,9 +16,11 @@ const Races = (props: Props) => {
     return (
         <Row>
             <Col lg={12}>
-                <Head>
-                    <title>Závody ve Veselici | SDH Veselice</title>
-                </Head>
+                <Seo
+                    title="Závody ve Veselici | SDH Veselice"
+                    description="Výsledky závodů v požárním útoku, které sbor pořádal ve Veselici v letech 1996 až 2010."
+                    path="/zavody/"
+                />
 
                 <div className={'contentCard'}>
                     <h1>Závody ve Veselici</h1>

@@ -35,6 +35,17 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - The year in the footer is the build year (`BUILD_YEAR` from `next.config.js`) in the static HTML and the visitor's
   current year after hydration (`useToday`).
 
+## Page head and share previews
+
+- Every page renders `<Seo title description path …/>` (`components/Seo/Seo.tsx`) exactly once instead of its own
+  `<Head>`. It writes the title, description, canonical URL and the Open Graph and Twitter tags used for previews of
+  shared links. `SITE_URL` is `https://sdhveselice.cz`; `path` must have a trailing slash.
+- `path={null}` is for the 404 page: `noindex`, no canonical URL. Next.js adds no `noindex` to the exported page itself.
+- `image` is a path in `public/`; the default is `/gallery/okrsek_2026/thumb.webp`.
+- Articles use `getImage()`, `getPreheader()` as the description and the publish date as `article:published_time`
+  (omitted for race articles). `getDescription()` in `pages/clanek/[slug]/index.tsx` makes a sentence from the title
+  when the preheader is empty.
+
 ## Articles
 
 - One file per article: `articles/ArticleYYYYMMDD.tsx`, exporting `class ArticleYYYYMMDD extends Article`
@@ -54,7 +65,7 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - **Use `ArticleList.tsx` only in `getStaticProps`/`getStaticPaths`** and pass plain objects to the component.
   Calling `getArticles()` in a component ships the code of all articles to the browser.
 - `getImage()` is the thumbnail on `/novinky/`; `getPreheader()` is the teaser on `/novinky/` and on the
-  homepage.
+  homepage. Both are also used for the preview of a shared link.
 
 ### Rendering gotcha
 

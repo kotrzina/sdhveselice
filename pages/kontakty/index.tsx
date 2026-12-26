@@ -4,7 +4,7 @@ import {EmailIcon} from "../../components/Icons/EmailIcon";
 import {PhoneIcon} from "../../components/Icons/PhoneIcon";
 import {PersonIcon} from "../../components/Icons/PersonIcon";
 import contactStyles from "./contacts.module.css"
-import Head from "next/head";
+import {Seo} from "../../components/Seo/Seo";
 
 type Contact = {
     title: string;
@@ -43,9 +43,11 @@ const ContactPage = () => {
 
     return (
         <>
-            <Head>
-                <title>Kontakty | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Kontakty | SDH Veselice"
+                description="Kontakty na SDH Veselice: starosta, náměstek a hospodář, adresa, IČO a bankovní spojení."
+                path="/kontakty/"
+            />
             <Row>
                 <Col lg={12}>
                     <h1>Kontakty</h1>

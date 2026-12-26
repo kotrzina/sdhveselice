@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Head from 'next/head';
+import {Seo} from '../../components/Seo/Seo';
 import css from './akce.module.css';
 import {events2026, EventItem} from '../../data/events';
 import {useToday} from '../../hooks/useToday';
@@ -11,9 +11,11 @@ const AkcePage = () => {
 
     return (
         <>
-            <Head>
-                <title>Kalendář akcí | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Kalendář akcí | SDH Veselice"
+                description="Kalendář akcí SDH Veselice: valná hromada, ostatky, pálení čarodějnic, Lesempolem a pouť."
+                path="/akce/"
+            />
             <div className={'contentCard'}>
                 <h1>Kalendář akcí 2026</h1>
                 <div className={css.eventList}>

@@ -28,7 +28,7 @@ import {Gallery} from "../components/Gallery/Gallery";   // only if used
 export class Article20261003 extends Article {
     getTitle(): string { return "Strašidelný les 2026" }            // h1 + <title>
     getSlug(): string { return "strasidelny-les-2026" }             // /clanek/<slug>/, unique
-    getImage(): string { return "/gallery/strasidelny_les_2026/thumb.webp" }  // thumbnail on /novinky/
+    getImage(): string { return "/gallery/strasidelny_les_2026/thumb.webp" }  // thumbnail on /novinky/ + share preview
     getPreheader(): string | null { return "V sobotu 3. října 2026 …" }      // teaser, 1–2 sentences
     getContent(): ReactElement { return (<> … </>) }
     getPublishDate(): Date { return new Date(2026, 9, 3) }          // month is 0-based!
@@ -40,7 +40,9 @@ export class Article20261003 extends Article {
 - Slug: lowercase ASCII, no diacritics, words joined by `-`, usually ends with the year
   (`paleni-carodejnic-2026`, `valna-hromada-za-rok-2025`). Never change the slug of a published article —
   the calendar, other articles and outside links point to it.
-- Preheader: complete sentence(s) with date and place; it is what people see in the list.
+- Preheader: complete sentence(s) with date and place; it is what people see in the list, in the preview of a shared
+  link (Facebook, WhatsApp) and in search results. Don't leave it empty.
+- Image: also the picture in the preview of a shared link.
 
 ## Content conventions
 

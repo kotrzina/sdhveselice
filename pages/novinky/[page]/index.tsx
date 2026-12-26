@@ -6,7 +6,7 @@ import Link from "next/link"
 import {Col, Image, Pagination, Row} from 'react-bootstrap';
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import listStyle from './pageList.module.css'
-import Head from "next/head";
+import {Seo} from "../../../components/Seo/Seo";
 
 const itemsPerPage = 10
 // thumbnails visible without scrolling; the rest is lazy-loaded
@@ -34,9 +34,11 @@ const ArticleListPage = (props: Props) => {
     return <>
         <Row className={'articleList'}>
             <Col lg={10}>
-                <Head>
-                    <title>{`Seznam novinek #${props.page} | SDH Veselice`}</title>
-                </Head>
+                <Seo
+                    title={`Seznam novinek #${props.page} | SDH Veselice`}
+                    description={`Novinky ze života SDH Veselice: pozvánky, výsledky soutěží a fotky z akcí. Strana ${props.page}.`}
+                    path={`/novinky/${props.page}/`}
+                />
                 <h1>Novinky</h1>
                 <div>
                     {props.articles.map((article, k) => {
