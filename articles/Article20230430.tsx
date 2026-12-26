@@ -1,5 +1,4 @@
 import {Article} from "./Article";
-import {Video} from "../components/Video/Video";
 import {ReactElement} from "react";
 
 export class Article20230430 extends Article {
@@ -27,12 +26,10 @@ export class Article20230430 extends Article {
     getContent(): ReactElement {
         return (
             <>
-                <p>
-                    <ul>
-                        <li><strong>Kdy:</strong> 10. - 11. 6. 2023</li>
-                        <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
-                    </ul>
-                </p>
+                <ul>
+                    <li><strong>Kdy:</strong> 10. - 11. 6. 2023</li>
+                    <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
+                </ul>
 
                 <h2>Sobota:</h2>
                 <ul>
@@ -48,7 +45,7 @@ export class Article20230430 extends Article {
                     <li><strong>15:00</strong> - seskok parašutistů</li>
                     <li><strong>15:30</strong> - Lesempolem - vyhlášení výsledků</li>
                     <li><strong>16:00</strong> - koncert Ravenhard - rockové odpoledne</li>
-                    <li><strong>21:00</strong> - taneční zabava se skupinou Styl</li>
+                    <li><strong>21:00</strong> - taneční zábava se skupinou Styl</li>
                 </ul>
 
                 <h3>Facebook:</h3>
@@ -73,7 +70,7 @@ export class Article20230430 extends Article {
                 <p>Neděle bude již tradičně spojena s posezením u dobrého jídla a piva.</p>
 
                 <h2>Plakát:</h2>
-                <img width="100%" src="/articles/plakat-pout-2023.webp" alt="Pozvánka na Pouť"/>
+                <img width="100%" src="/articles/plakat-pout-2023.webp" alt="Pozvánka na Pouť" loading="lazy"/>
             </>
         )
     }

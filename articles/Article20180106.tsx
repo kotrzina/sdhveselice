@@ -13,7 +13,7 @@ export class Article20180106 extends Article {
     }
 
     getImage(): string {
-        return "/articles/valna_hromada_2017.png"
+        return "/articles/valna_hromada_2017.webp"
     }
 
     getPreheader(): string | null {

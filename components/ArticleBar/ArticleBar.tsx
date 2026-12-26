@@ -20,7 +20,7 @@ export const ArticleBar = (props: Props) => {
                 return (
                     <div key={idx} className={css.newsBoxItem}>
                         <h3>
-                            <a href={"/clanek/" + article.slug}>{article.title}</a>
+                            <Link href={"/clanek/" + article.slug + "/"}>{article.title}</Link>
                         </h3>
                         <p>{article.preheader}</p>
                     </div>

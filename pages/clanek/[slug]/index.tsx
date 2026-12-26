@@ -1,7 +1,8 @@
-import {getArticleBySlug, getArticles} from "../../../articles/ArticleList";
+import type {Article} from "../../../articles/Article";
+import {getArticleBySlug, getArticles, isRaceArticle} from "../../../articles/ArticleList";
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import {Col, Row} from "react-bootstrap";
-import Head from "next/head";
+import {Seo} from "../../../components/Seo/Seo";
 import * as React from "react";
 import {useRef} from "react";
 import Lightbox from "../../../components/Lightbox/Lightbox";
@@ -9,6 +10,9 @@ import Lightbox from "../../../components/Lightbox/Lightbox";
 
 type Props = {
     title: string
+    slug: string
+    description: string
+    image: string
     content: string
 };
 
@@ -17,9 +21,13 @@ const ArticlePage = (props: Props) => {
 
     return (
         <>
-            <Head>
-                <title>{`${props.title} | SDH Veselice`}</title>
-            </Head>
+            <Seo
+                title={`${props.title} | SDH Veselice`}
+                description={props.description}
+                path={`/clanek/${props.slug}/`}
+                image={props.image}
+                type="article"
+            />
             <Row>
                 <Col lg={12}>
                     <h1>{props.title}</h1>
@@ -38,6 +46,20 @@ const ArticlePage = (props: Props) => {
 export default ArticlePage
 
 /**
+ * Description for search engines and share previews: the preheader, or a sentence made of the title without it
+ */
+function getDescription(article: Article): string {
+    const preheader = article.getPreheader()
+    if (preheader) {
+        return preheader
+    }
+
+    return isRaceArticle(article)
+        ? `Výsledky závodů v požárním útoku: ${article.getTitle()}.`
+        : `${article.getTitle()} – SDH Veselice.`
+}
+
+/**
  * Returns article props base on slug
  * All slugs are generated in the getStaticPaths function
  */
@@ -49,12 +71,15 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
     const {slug} = context.params
     const article = getArticleBySlug(slug as string)
 
-    const ReactDOMServer = require('react-dom/server');
-    const renderedContent = ReactDOMServer.renderToStaticMarkup(article.getContent())
+    const {renderToStaticMarkup} = await import('react-dom/server');
+    const renderedContent = renderToStaticMarkup(article.getContent())
 
     return {
         props: {
             title: article.getTitle(),
+            slug: article.getSlug(),
+            description: getDescription(article),
+            image: article.getImage(),
             content: renderedContent,
         },
     }

@@ -28,9 +28,7 @@ export class Article20260103 extends Article {
                     Veselice, na které bylo shrnuto vše podstatné z činnosti sboru v roce 2025.
                 </p>
 
-                <p>
-                    <Video src={"https://www.youtube.com/embed/gWfBisiP6-4"}/>
-                </p>
+                <Video src={"https://www.youtube.com/embed/gWfBisiP6-4"}/>
             </>
         )
     }

@@ -15,22 +15,35 @@ const ArticleList: Array<Article> = articleModules.keys().map((key: string) => {
     return new ArticleClass()
 })
 
+const slugs = new Set<string>()
+ArticleList.forEach(article => {
+    const slug = article.getSlug()
+    if (slugs.has(slug)) {
+        throw new Error(`duplicate article slug "${slug}"`)
+    }
+    slugs.add(slug)
+})
+
 /**
- * Returns articles sorted by published day
+ * Returns articles sorted by publish date, newest first
  */
 export function getArticles(): Array<Article> {
-    return ArticleList.sort((a, b) => a.getPublishDate() < b.getPublishDate() ? 1 : -1);
+    return [...ArticleList].sort((a, b) => b.getPublishDate().getTime() - a.getPublishDate().getTime());
+}
+
+/**
+ * Tells whether the article holds results of the firefighters competition in Veselice (1996-2010).
+ * These are the articles published on or before 2013-08-11.
+ */
+export function isRaceArticle(article: Article): boolean {
+    return article.getPublishDate() <= new Date(2013, 7, 11)
 }
 
 /**
  * Returns list of articles related with firefighters competition in Veselice
- * Basically articles published before 2013-7-11
  */
 export function getRacesArticles(): Array<Article> {
-    const threshold = new Date(2013, 7, 11)
-    return getArticles().filter(article => {
-        return article.getPublishDate() <= threshold
-    })
+    return getArticles().filter(isRaceArticle)
 }
 
 /**

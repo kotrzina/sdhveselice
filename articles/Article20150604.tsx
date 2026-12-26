@@ -37,7 +37,7 @@ export class Article20150604 extends Article {
                 </p>
 
                 <p>
-                    <img width="100%" src="/articles/plakat-pout-2015.png" alt="Pozvánka na Pouť"/>
+                    <img width="100%" src="/articles/plakat-pout-2015.png" alt="Pozvánka na Pouť" loading="lazy"/>
                 </p>
 
 

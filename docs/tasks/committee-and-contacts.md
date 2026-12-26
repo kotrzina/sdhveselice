@@ -9,9 +9,9 @@ rendered as `Name (born)`. Order: Starosta, náměstek(ci), Hospodář, Velitel,
 
 ## `/kontakty/` — `pages/kontakty/index.tsx`
 
-`contacts` array in the component: `{title, name: "Jméno Příjmení", email, phone: 728637987}` (first name
-first here, phone as a 9-digit number). Below it the club e-mail `info@sdhveselice.cz` and company details
-(IČO etc.). `cypress/e2e/walkthrough.cy.js` checks the page contains `65339851` (IČO) — don't drop it.
+`contacts` array in the component: `{title, name: "Jméno Příjmení", email, phone: "728637987"}` (first name
+first here, phone as a string of 9 digits; the page shows it as `728 637 987` and links to `tel:+420…`).
+Below it the club e-mail `info@sdhveselice.cz` and company details (IČO etc.). `cypress/e2e/walkthrough.cy.js` checks the page contains `65339851` (IČO) — don't drop it.
 
 These are real people's contacts published on the internet: change them only from information Tomáš gave.
 Commit as `Update committee` / `Contacts: …`.

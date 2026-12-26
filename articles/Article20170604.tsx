@@ -30,12 +30,6 @@ export class Article20170604 extends Article {
                     Fabiánek. Po ukončení hasebních prací a práce vyšetřovatelů byl zbytek zastávky rovou rozebrán a převezen na
                     sběrný
                     dvůr.</p>
-                <p>
-                    <a className="btn btn-danger"
-                       href="http://www.firebrno.cz/modules/incidents/detail.php?filter[id]=224668062&district_id=3701"
-                       target="_blank">Více informací na webu Firebrno.
-                    </a>
-                </p>
 
                 <Video src={"https://www.youtube.com/embed/BC1PTHY1m8k"} title={"Video - hořící zastávka"}/>
             </>

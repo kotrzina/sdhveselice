@@ -14,7 +14,7 @@
    ([photos.md](photos.md)).
 5. If the event is in the calendar, set its `link` to `/clanek/<slug>/` in `data/events.ts`
    ([events-calendar.md](events-calendar.md)).
-6. `corepack yarn lint` and `corepack yarn build`; check the new route is in the build output and look at
+6. `corepack yarn lint`, `corepack yarn check:images` and `corepack yarn build`; check the new route is in the build output and look at
    `out/clanek/<slug>/index.html` (or the dev server).
 7. `git checkout next-env.d.ts`, commit (`Add article: <English title>`), push, open the PR.
 
@@ -26,20 +26,24 @@ import {ReactElement} from "react";
 import {Gallery} from "../components/Gallery/Gallery";   // only if used
 
 export class Article20261003 extends Article {
-    getTitle(): string { return "Strašidelný les 2026" }            // h1 + <title>
+    getTitle(): string { return "Strašidelný les 2026" }            // h1 + <title>, unique
     getSlug(): string { return "strasidelny-les-2026" }             // /clanek/<slug>/, unique
-    getImage(): string { return "/gallery/strasidelny_les_2026/thumb.webp" }  // thumbnail on /novinky/
+    getImage(): string { return "/gallery/strasidelny_les_2026/thumb.webp" }  // thumbnail on /novinky/ + share preview
     getPreheader(): string | null { return "V sobotu 3. října 2026 …" }      // teaser, 1–2 sentences
     getContent(): ReactElement { return (<> … </>) }
     getPublishDate(): Date { return new Date(2026, 9, 3) }          // month is 0-based!
 }
 ```
 
-- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here.
+- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here. The date
+  is not shown on the site, it only sets the order of articles.
 - Slug: lowercase ASCII, no diacritics, words joined by `-`, usually ends with the year
   (`paleni-carodejnic-2026`, `valna-hromada-za-rok-2025`). Never change the slug of a published article —
   the calendar, other articles and outside links point to it.
-- Preheader: complete sentence(s) with date and place; it is what people see in the list.
+- Preheader: complete sentence(s) with date and place; it is what people see in the list, in the preview of a shared
+  link (Facebook, WhatsApp) and in search results. Don't leave it empty.
+- Image: also the picture in the preview of a shared link.
+- Title: two articles with the same title fail the build (`scripts/check-seo.mjs`), so add the year.
 
 ## Content conventions
 
@@ -56,6 +60,8 @@ export class Article20261003 extends Article {
 - Content is static HTML ([architecture.md](../architecture.md#rendering-gotcha)): no hooks or handlers. Links
   are plain `<a href>`; internal ones as `/clanek/<slug>/`, external ones may get `target="_blank"`.
 - Gallery at the end: `<Gallery title={"Fotky"} srcs={[...]}/>`. Video: `<Video src=… title=…/>`.
+- Never put `<ul>`, `<table>`, `<h2>`, `<Video>` or `<Gallery>` inside a `<p>` (browsers split the paragraph and add
+  empty gaps); a nested `<ul>` goes inside its parent `<li>`.
 - Don't invent facts (times, names, results). If the input lacks them, ask or leave them out.
 
 ## Invitation → report after the event

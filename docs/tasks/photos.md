@@ -29,8 +29,13 @@ magick <src>/best.jpg -auto-orient -resize '1280x720^' -gravity center -extent 1
   public/gallery/<dir>/thumb.webp
 ```
 
-Check: `python3 -c "from PIL import Image; print(Image.open('<file>').size)"` and `du -h`. Keep each file
-well under ~400 kB; the repo stores every image forever.
+Check: `python3 -c "from PIL import Image; print(Image.open('<file>').size)"` and `du -h`. The limit is **400 kB
+(400 000 bytes) per file**; if a photo is above it, convert it again from the original with `-quality 75`, then `70`.
+Aim well below the limit, the repo stores every image forever.
+
+`corepack yarn check:images` (`scripts/check-images.mjs`, also run by the `lint` job in CI) goes through every
+`/articles/…` and `/gallery/…` image path in `articles/`, `components/` and `pages/` and fails when the file does
+not exist in `public/` (letter case matters) or is above the limit. Unreferenced files are not checked.
 
 ## Selecting photos
 
@@ -41,6 +46,12 @@ well under ~400 kB; the repo stores every image forever.
 - Privacy: no photos where children are the identifiable main subject unless the input says it is fine; no
   documents, licence plates or screens with personal data.
 - The cover (`thumb.webp` / article image) should be the most telling photo, readable at small size.
+
+## Lazy loading
+
+`Gallery` and `Video` set `loading="lazy"` themselves. A poster written as a plain `<img>` in an article needs
+`loading="lazy"` by hand. On `/novinky/` the first two thumbnails load at once and the rest lazily; thumbnails are
+cropped to 16:9.
 
 ## Gallery markup
 

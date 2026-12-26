@@ -5,7 +5,7 @@ import {ReactElement} from "react";
 export class Article20180225 extends Article {
 
     getTitle(): string {
-        return "Běh na historických lyžích"
+        return "Běh na historických lyžích 2018"
     }
 
     getSlug(): string {

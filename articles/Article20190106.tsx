@@ -28,9 +28,7 @@ export class Article20190106 extends Article {
                     níže.
                 </p>
 
-                <p>
-                    <Video src={"https://www.youtube.com/embed/D8ncyk63IT4"}/>
-                </p>
+                <Video src={"https://www.youtube.com/embed/D8ncyk63IT4"}/>
             </>
         )
     }

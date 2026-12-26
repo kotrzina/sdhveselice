@@ -25,7 +25,7 @@ export class Article20240606 extends Article {
         return (
             <>
                 <p>
-                    Tento rok se ve Veselici uskutečnily hned dva běhy. Klasické Lesempolem, které bylo začazeno do
+                    Tento rok se ve Veselici uskutečnily hned dva běhy. Klasické Lesempolem, které bylo zařazeno do
                     Okresní běžecké ligy Blansko. Druhým závodem byl Borák, kde si to závodníci rozdali na
                     ultramaratonské trati.
                 </p>

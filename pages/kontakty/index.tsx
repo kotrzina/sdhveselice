@@ -4,14 +4,17 @@ import {EmailIcon} from "../../components/Icons/EmailIcon";
 import {PhoneIcon} from "../../components/Icons/PhoneIcon";
 import {PersonIcon} from "../../components/Icons/PersonIcon";
 import contactStyles from "./contacts.module.css"
-import Head from "next/head";
+import {Seo} from "../../components/Seo/Seo";
 
 type Contact = {
     title: string;
     name: string;
     email: string;
-    phone: number;
+    phone: string; // 9 digits, without the country code
 }
+
+// "728637987" -> "728 637 987" with non-breaking spaces
+const formatPhone = (phone: string) => phone.replace(/(\d{3})(?=\d)/g, '$1\u00a0')
 
 const ContactPage = () => {
 
@@ -20,19 +23,19 @@ const ContactPage = () => {
             title: "Starosta sboru",
             name: "Lubomír Němec",
             email: "lubanemec88@gmail.com",
-            phone: 728637987,
+            phone: "728637987",
         },
         {
             title: "Náměstek starosty",
             name: "Tomáš Kozák",
             email: "kozak@talko.cz",
-            phone: 730996957,
+            phone: "730996957",
         },
         {
             title: "Hospodář",
             name: "Jiří Fabiánek",
             email: "fabianek.jiri@seznam.cz",
-            phone: 724794221,
+            phone: "724794221",
         }
     ]
 
@@ -40,9 +43,11 @@ const ContactPage = () => {
 
     return (
         <>
-            <Head>
-                <title>Kontakty | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Kontakty | SDH Veselice"
+                description="Kontakty na SDH Veselice: starosta, náměstek a hospodář, adresa, IČO a bankovní spojení."
+                path="/kontakty/"
+            />
             <Row>
                 <Col lg={12}>
                     <h1>Kontakty</h1>
@@ -58,7 +63,7 @@ const ContactPage = () => {
                                     <li><PersonIcon/>&nbsp;&nbsp;<strong>{contact.title}</strong></li>
                                     <li><EmailIcon/>&nbsp;&nbsp;<a href={'mailto:' + contact.email}>{contact.email}</a>
                                     </li>
-                                    <li><PhoneIcon/>&nbsp;&nbsp;<a href={'tel:' + contact.phone}>{contact.phone}</a>
+                                    <li><PhoneIcon/>&nbsp;&nbsp;<a href={'tel:+420' + contact.phone}>{formatPhone(contact.phone)}</a>
                                     </li>
                                 </ul>
                             </div>

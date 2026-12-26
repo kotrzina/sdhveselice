@@ -4,7 +4,7 @@
     box-shadow: var(--shadow-md);
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1199px) {
     .navBox {
         padding: 0.4rem 0;
     }

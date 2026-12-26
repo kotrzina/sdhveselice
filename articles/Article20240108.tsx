@@ -23,13 +23,11 @@ export class Article20240108 extends Article {
     getContent(): ReactElement {
         return (
             <>
-                <p>
-                    <ul>
-                        <li><strong>Kdy: </strong> 9. 3. 2024 od 9:00</li>
-                        <li><strong>Start: </strong> v 11:00</li>
-                        <li><strong>Kde: </strong> Víceúčelová budova ve Veselici</li>
-                    </ul>
-                </p>
+                <ul>
+                    <li><strong>Kdy: </strong> 9. 3. 2024 od 9:00</li>
+                    <li><strong>Start: </strong> v 11:00</li>
+                    <li><strong>Kde: </strong> Víceúčelová budova ve Veselici</li>
+                </ul>
 
                 <p>
                     Již tradiční běžecký závod Lesempolem se letos bude konat v novém termínu na tradičním okruhu s

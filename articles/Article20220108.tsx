@@ -28,9 +28,7 @@ export class Article20220108 extends Article {
                     z činnosti sboru v letech 2020 a 2021.
                 </p>
 
-                <p>
-                    <Video src={"https://www.youtube.com/embed/lczHqau7oAs"}/>
-                </p>
+                <Video src={"https://www.youtube.com/embed/lczHqau7oAs"}/>
             </>
         )
     }

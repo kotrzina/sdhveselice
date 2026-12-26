@@ -13,7 +13,7 @@ export class Article20240607 extends Article {
     }
 
     getImage(): string {
-        return "/articles/pout_2014.jpg"
+        return "/articles/pout_2024.webp"
     }
 
     getPreheader(): string | null {
@@ -23,12 +23,10 @@ export class Article20240607 extends Article {
     getContent(): ReactElement {
         return (
             <>
-                <p>
-                    <ul>
-                        <li><strong>Kdy:</strong> 14. - 16. 6. 2024</li>
-                        <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
-                    </ul>
-                </p>
+                <ul>
+                    <li><strong>Kdy:</strong> 14. - 16. 6. 2024</li>
+                    <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
+                </ul>
 
                 <h2>Pátek</h2>
                 <ul>
@@ -38,14 +36,15 @@ export class Article20240607 extends Article {
 
                 <h2>Sobota:</h2>
                 <ul>
-                    <li><strong>14:00</strong> - raketové odpoledne plné her</li>
-                    <ul>
-                        <li>výcvik kosmonautů</li>
-                        <li>přetahování Bobka</li>
-                        <li>běh mléčnou dráhou</li>
-                        <li>tref leticí raketu</li>
-                        <li>start rakety</li>
-                    </ul>
+                    <li><strong>14:00</strong> - raketové odpoledne plné her
+                        <ul>
+                            <li>výcvik kosmonautů</li>
+                            <li>přetahování Bobka</li>
+                            <li>běh mléčnou dráhou</li>
+                            <li>tref leticí raketu</li>
+                            <li>start rakety</li>
+                        </ul>
+                    </li>
                     <li><strong>21:00</strong> - pouťová zábava se skupinou <strong>Trio Kent</strong></li>
                 </ul>
 
@@ -56,7 +55,7 @@ export class Article20240607 extends Article {
                 </ul>
 
                 <h2>Plakát:</h2>
-                <img width="100%" src="/articles/pout_2024.webp" alt="Plakát na Pouť"/>
+                <img width="100%" src="/articles/pout_2024.webp" alt="Plakát na Pouť" loading="lazy"/>
             </>
         )
     }

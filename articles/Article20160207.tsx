@@ -24,9 +24,7 @@ export class Article20160207 extends Article {
             <>
                 <p>Dne 6. 2. 2016 se v naši obci uskutečnil tradiční ostatkový průvod, kterého se zúčastnilo kolem 20 masek. Celá
                     akce odstartovala ve 13:00 od bývalé hasičky a zakončená byla tentokrát naplánována v budově kulturního domu,
-                    konkrétně v muzeu včelařství. Fotky z ostatků naleznete <a
-                        href="https://drive.google.com/folderview?id=0B6yMJrKV0CZoODZ3VUlYRG1pVXc&usp=sharing" target="_blank">na
-                        tomto odkazu</a></p>
+                    konkrétně v muzeu včelařství.</p>
             </>
         )
     }

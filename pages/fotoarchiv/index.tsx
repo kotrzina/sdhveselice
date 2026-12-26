@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import {Seo} from '../../components/Seo/Seo';
 import {EmailIcon} from '../../components/Icons/EmailIcon';
 import {PhoneIcon} from '../../components/Icons/PhoneIcon';
 import css from './fotoarchiv.module.css';
@@ -13,9 +13,11 @@ const contactPhoneLabel = '730 996 957';
 const FotoarchivPage = () => {
     return (
         <>
-            <Head>
-                <title>Fotoarchiv | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Fotoarchiv | SDH Veselice"
+                description="Jak se zaregistrovat do online fotoarchivu s fotkami z Veselice a z akcí sboru."
+                path="/fotoarchiv/"
+            />
             <div className={'contentCard'}>
                 <h1>Fotoarchiv</h1>
                 <p>

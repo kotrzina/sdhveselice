@@ -22,6 +22,7 @@ All site text is Czech; code, docs, commits and PRs are English. Articles are al
 - `corepack yarn dev` — dev server on :3000
 - `corepack yarn build` — static export to `out/` (type-checks; must pass)
 - `corepack yarn lint` — ESLint (must be clean)
+- `corepack yarn check:images` — referenced images exist and are at most 400 kB (must pass)
 - `corepack yarn article [YYYY-MM-DD]` — new `articles/ArticleYYYYMMDD.tsx` from the template (default today)
 - `corepack yarn test` — Cypress e2e (needs `corepack yarn start:ci` running; normally left to CI)
 

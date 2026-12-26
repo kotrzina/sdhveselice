@@ -1,7 +1,7 @@
 import * as React from 'react';
-import {GetStaticPropsContext, GetStaticPropsResult} from "next";
+import {GetStaticPropsResult} from "next";
 import {Col, Row, Table} from "react-bootstrap";
-import Head from "next/head";
+import {Seo} from "../../components/Seo/Seo";
 
 type Member = {
     name: string
@@ -16,9 +16,11 @@ type Props = {
 const BoardPage = (props: Props) => {
     return (
         <Row>
-            <Head>
-                <title>Výbor | SDH Veselice</title>
-            </Head>
+            <Seo
+                title="Výbor | SDH Veselice"
+                description="Členové výboru Sboru dobrovolných hasičů Veselice."
+                path="/vybor/"
+            />
             <h1>Výbor SDH Veselice</h1>
 
             <Col lg={8}>
@@ -47,7 +49,7 @@ const BoardPage = (props: Props) => {
 
 export default BoardPage
 
-export async function getStaticProps(context: GetStaticPropsContext): Promise<GetStaticPropsResult<Props>> {
+export async function getStaticProps(): Promise<GetStaticPropsResult<Props>> {
     return {
         props: {
             members: [

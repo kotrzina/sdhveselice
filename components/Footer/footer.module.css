@@ -5,7 +5,7 @@
     background-color: var(--color-primary-dark);
 }
 
-.footer h4 {
+.footer h2 {
     font-weight: bold;
     color: var(--color-footer-text);
     text-transform: uppercase;

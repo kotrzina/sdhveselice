@@ -27,9 +27,7 @@ export class Article20190625 extends Article {
                     V červnu 2019 se tradičně uskutečnily běžecké závody Lesempolem. Podívejte se na zrychlený průběh dne.
                 </p>
 
-                <p>
-                    <Video src={"https://www.youtube.com/embed/QOVK6o9lepk"}/>
-                </p>
+                <Video src={"https://www.youtube.com/embed/QOVK6o9lepk"}/>
             </>
         )
     }

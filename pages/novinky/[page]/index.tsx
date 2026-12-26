@@ -4,43 +4,55 @@ import Link from "next/link"
 import {Col, Image, Pagination, Row} from 'react-bootstrap';
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import listStyle from './pageList.module.css'
-import {Article} from "../../../articles/Article";
-import Head from "next/head";
+import {Seo} from "../../../components/Seo/Seo";
 
 const itemsPerPage = 10
+// thumbnails visible without scrolling; the rest is lazy-loaded
+const eagerThumbnails = 2
+
+type ArticleListItem = {
+    title: string
+    slug: string
+    image: string
+    preheader: string | null
+}
 
 type Props = {
     page: number
     pagesCount: number
+    articles: Array<ArticleListItem>
 };
 
 const ArticleListPage = (props: Props) => {
-    function getArticleLink(article: Article): string {
-        return '/clanek/' + article.getSlug()
+    function getArticleLink(article: ArticleListItem): string {
+        return '/clanek/' + article.slug + '/'
     }
 
     return <>
         <Row className={'articleList'}>
             <Col lg={10}>
-                <Head>
-                    <title>{`Seznam novinek #${props.page} | SDH Veselice`}</title>
-                </Head>
+                <Seo
+                    title={`Seznam novinek #${props.page} | SDH Veselice`}
+                    description={`Novinky ze života SDH Veselice: pozvánky, výsledky soutěží a fotky z akcí. Strana ${props.page}.`}
+                    path={`/novinky/${props.page}/`}
+                />
                 <h1>Novinky</h1>
                 <div>
-                    {getArticles().slice((props.page - 1) * itemsPerPage, props.page * itemsPerPage).map((article, k) => {
+                    {props.articles.map((article, k) => {
                         return (
                             <div key={k} className={listStyle.article}>
                                 <Row>
                                     <Col lg={4}>
                                         <Link href={getArticleLink(article)} passHref>
-                                            <Image alt={"Ilustrační obrázek pro " + article.getTitle()} src={article.getImage()} thumbnail width={"100%"}/>
+                                            <Image alt={"Ilustrační obrázek pro " + article.title} src={article.image} thumbnail width={"100%"}
+                                                   loading={k < eagerThumbnails ? undefined : "lazy"} decoding="async"/>
                                         </Link>
                                     </Col>
                                     <Col lg={8}>
                                         <Link href={getArticleLink(article)}>
-                                            <h2>{article.getTitle()}</h2>
+                                            <h2>{article.title}</h2>
                                         </Link>
-                                        <p>{article.getPreheader()}</p>
+                                        <p>{article.preheader}</p>
                                     </Col>
                                 </Row>
                             </div>
@@ -54,9 +66,9 @@ const ArticleListPage = (props: Props) => {
                 <Pagination id={'pag'}>
                     {Array.from({length: props.pagesCount}, (v, k) => k + 1).map(ia => {
                         return (
-                            <Link key={ia} href={'/novinky/' + ia} passHref legacyBehavior>
-                                <Pagination.Item active={ia == props.page}>{ia}</Pagination.Item>
-                            </Link>
+                            <Pagination.Item key={ia} as={Link} href={'/novinky/' + ia + '/'} active={ia === props.page}>
+                                {ia}
+                            </Pagination.Item>
                         );
                     })}
                 </Pagination>
@@ -75,12 +87,21 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
         throw new Error("could not find context parameters")
     }
 
-    const {page} = context.params
+    const page = Number(context.params.page)
+    const articles = getArticles().slice((page - 1) * itemsPerPage, page * itemsPerPage).map(article => {
+        return {
+            title: article.getTitle(),
+            slug: article.getSlug(),
+            image: article.getImage(),
+            preheader: article.getPreheader(),
+        }
+    })
 
     return {
         props: {
-            page: page as unknown as number,
+            page: page,
             pagesCount: calculatePagesCount(),
+            articles: articles,
         },
     }
 }

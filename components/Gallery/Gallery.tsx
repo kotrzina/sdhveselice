@@ -18,7 +18,9 @@ export const Gallery = (props: Props) => {
             {srcs.map((src, idx) => {
                 return (
                     <Col lg={4} key={idx}>
-                        <Image alt="Obrázek v galerii" src={src} width={'100%'}/>
+                        <a href={src} aria-label={`Zvětšit fotku ${idx + 1} z ${srcs.length}`}>
+                            <Image alt="" src={src} width={'100%'} loading="lazy" decoding="async"/>
+                        </a>
                     </Col>
                 )
             })}

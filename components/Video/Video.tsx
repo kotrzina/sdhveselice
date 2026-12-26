@@ -12,8 +12,8 @@ export const Video = (props: Props) => {
     return (
         <>
             <h2>{title}</h2>
-            <Ratio aspectRatio="16x9">
-                <iframe src={src} allowFullScreen/>
+            <Ratio aspectRatio="16x9" className="mb-3">
+                <iframe src={src} title={title.replace(/:\s*$/, '')} allowFullScreen loading="lazy"/>
             </Ratio>
         </>
     );
