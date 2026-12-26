@@ -23,12 +23,10 @@ export class Article20220430 extends Article {
     getContent(): ReactElement {
         return (
             <>
-                <p>
-                    <ul>
-                        <li><strong>Kdy:</strong> 11. - 12. 6. 2022</li>
-                        <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
-                    </ul>
-                </p>
+                <ul>
+                    <li><strong>Kdy:</strong> 11. - 12. 6. 2022</li>
+                    <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
+                </ul>
                 <p>
                     I tento rok se Veselici připravuje pouť, která je už po několik let spjata s běžeckými
                     závody Lesempolem. Tento rok bude opět v ultramaratonském duchu. Celé to začne od sobotního

@@ -26,12 +26,10 @@ export class Article20230430 extends Article {
     getContent(): ReactElement {
         return (
             <>
-                <p>
-                    <ul>
-                        <li><strong>Kdy:</strong> 10. - 11. 6. 2023</li>
-                        <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
-                    </ul>
-                </p>
+                <ul>
+                    <li><strong>Kdy:</strong> 10. - 11. 6. 2023</li>
+                    <li><strong>Kde:</strong> Sportovní areál ve Veselici</li>
+                </ul>
 
                 <h2>Sobota:</h2>
                 <ul>

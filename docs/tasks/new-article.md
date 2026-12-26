@@ -56,6 +56,8 @@ export class Article20261003 extends Article {
 - Content is static HTML ([architecture.md](../architecture.md#rendering-gotcha)): no hooks or handlers. Links
   are plain `<a href>`; internal ones as `/clanek/<slug>/`, external ones may get `target="_blank"`.
 - Gallery at the end: `<Gallery title={"Fotky"} srcs={[...]}/>`. Video: `<Video src=… title=…/>`.
+- Never put `<ul>`, `<table>`, `<h2>`, `<Video>` or `<Gallery>` inside a `<p>` (browsers split the paragraph and add
+  empty gaps); a nested `<ul>` goes inside its parent `<li>`.
 - Don't invent facts (times, names, results). If the input lacks them, ask or leave them out.
 
 ## Invitation → report after the event

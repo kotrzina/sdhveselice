@@ -25,21 +25,23 @@ export class Article20250616 extends Article {
             <>
                 <p>
                     Ve dnech 14. a 15. června 2025 se konala tradiční pouť ve Veselici. Program byl následující:
+                </p>
 
-                    <ul>
-                        <li><strong>Sobota</strong></li>
+                <ul>
+                    <li><strong>Sobota</strong>
                         <ul>
                             <li>Odpoledne plné her - olympijské hry pro děti</li>
                             <li>Loutkové divadlo</li>
                             <li>Diskotéka pro děti</li>
                             <li>Večer zábava se skupinou TrioKent</li>
                         </ul>
-                        <li><strong>Neděle</strong></li>
+                    </li>
+                    <li><strong>Neděle</strong>
                         <ul>
                             <li>Posezení s reprodukovanou hudbou</li>
                         </ul>
-                    </ul>
-                </p>
+                    </li>
+                </ul>
 
                 <Gallery title={"Fotky"} srcs={[
                     "/gallery/pout_2025/1.webp",

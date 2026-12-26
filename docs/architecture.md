@@ -62,7 +62,8 @@ event handlers, no `next/link` behaviour (plain `<a>` is fine). Interactivity co
 - `components/Gallery/Gallery.tsx` — `<Gallery title="Fotky" srcs={[...]}/>`, 3 columns, uniform 3:2 tiles
   (`.gallery img` in `styles/globals.css`: `object-fit: cover`, `object-position: 50% 30%`), lightbox on click.
   Default title is `"Galerie:"`.
-- `components/Video/Video.tsx` — `<Video src="https://www.youtube.com/embed/<id>" title="Video:"/>`, 16:9 iframe.
+- `components/Video/Video.tsx` — `<Video src="https://www.youtube.com/embed/<id>" title="Video:"/>`, 16:9 iframe
+  under an `<h2>` with the title; the iframe gets the same `title` without the trailing colon.
 - Plain HTML: `<p>`, `<ul>`, `<strong>`, `<a href>`, `<h2>`, `<table>`, `<img>`.
 
 ## Events calendar
