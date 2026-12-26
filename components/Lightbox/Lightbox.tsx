@@ -92,7 +92,6 @@ const Lightbox = ({containerRef}: Props) => {
                 </>
             )}
 
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 className="lightbox-image"
                 src={images[currentIndex]}

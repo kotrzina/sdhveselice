@@ -1,5 +1,4 @@
 import {Article} from "./Article";
-import {Video} from "../components/Video/Video";
 import {ReactElement} from "react";
 
 export class Article20230430 extends Article {

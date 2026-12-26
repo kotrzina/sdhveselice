@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {GetStaticPropsContext, GetStaticPropsResult} from "next";
+import {GetStaticPropsResult} from "next";
 import {Col, Row, Table} from "react-bootstrap";
 import Head from "next/head";
 
@@ -47,7 +47,7 @@ const BoardPage = (props: Props) => {
 
 export default BoardPage
 
-export async function getStaticProps(context: GetStaticPropsContext): Promise<GetStaticPropsResult<Props>> {
+export async function getStaticProps(): Promise<GetStaticPropsResult<Props>> {
     return {
         props: {
             members: [

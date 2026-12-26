@@ -2,9 +2,10 @@ import React from "react";
 import {Col, Row} from 'react-bootstrap';
 import {ArticleBar} from "../components/ArticleBar/ArticleBar";
 import {EventsPanel} from "../components/EventsPanel/EventsPanel";
-import {GetStaticPropsContext, GetStaticPropsResult} from "next";
+import {GetStaticPropsResult} from "next";
 import {getArticles} from "../articles/ArticleList";
 import Head from "next/head";
+import Link from "next/link";
 
 
 type ArticleListItem = {
@@ -48,7 +49,7 @@ const Home = (props: Props) => {
                         umístěno hasičské skladiště.
                     </p>
                     <p>
-                        Od roku 1996 do roku 2010 sbor pořádal <a href={"/zavody"}>závody v požárním útoku</a>. Řada těchto
+                        Od roku 1996 do roku 2010 sbor pořádal <Link href="/zavody/">závody v požárním útoku</Link>. Řada těchto
                         závodů byla zařazena do prestižní série Velké ceny Blanenska. Výsledkem dobré práce s mládeží od 80.
                         let je skutečnost, že se Marek Jarůšek stal členem reprezentace ČR v požárním sportu profesionálních
                         hasičů.
@@ -77,7 +78,7 @@ const Home = (props: Props) => {
 export default Home
 
 
-export async function getStaticProps(context: GetStaticPropsContext): Promise<GetStaticPropsResult<Props>> {
+export async function getStaticProps(): Promise<GetStaticPropsResult<Props>> {
     const articles = getArticles().slice(0, 3)
     const list = articles.map(article => {
         return {

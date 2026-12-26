@@ -49,8 +49,8 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
     const {slug} = context.params
     const article = getArticleBySlug(slug as string)
 
-    const ReactDOMServer = require('react-dom/server');
-    const renderedContent = ReactDOMServer.renderToStaticMarkup(article.getContent())
+    const {renderToStaticMarkup} = await import('react-dom/server');
+    const renderedContent = renderToStaticMarkup(article.getContent())
 
     return {
         props: {

@@ -1,7 +1,7 @@
 // Creates articles/ArticleYYYYMMDD.tsx from the template.
 // Usage: yarn article [YYYY-MM-DD]   (defaults to today)
 // The article is picked up automatically by articles/ArticleList.tsx.
-const fs = require('fs');
+import fs from 'node:fs';
 
 const templateFile = 'articles/ArticleTemplate.tsx.template'
 let template = fs.readFileSync(templateFile, 'utf8');

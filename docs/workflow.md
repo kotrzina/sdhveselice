@@ -31,7 +31,8 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
 
 - Node from `.nvmrc`, Yarn 4 (`packageManager` in `package.json`, `nodeLinker: node-modules`). `yarn` is not on
   PATH on botel — use `corepack yarn <cmd>` (or `npx next …` for one-off Next commands).
-- `corepack yarn lint` — ESLint, must be clean.
+- `corepack yarn lint` — ESLint (`eslint-config-next`: core-web-vitals + typescript) over all JS/TS files; warnings
+  fail it too.
 - `corepack yarn build` — must pass; prints the generated routes. Type errors fail it.
 - `corepack yarn dev` — dev server on :3000 (pick another port with `npx next dev -p <port>` if taken).
 - Cypress (`corepack yarn test`) needs a running server on :3000 (`corepack yarn start:ci` in the background)
