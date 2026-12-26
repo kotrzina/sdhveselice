@@ -35,8 +35,16 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
   fail it too.
 - `corepack yarn build` — must pass; prints the generated routes. Type errors fail it.
 - `corepack yarn dev` — dev server on :3000 (pick another port with `npx next dev -p <port>` if taken).
-- Cypress (`corepack yarn test`) needs a running server on :3000 (`corepack yarn start:ci` in the background)
-  and a browser; normally leave it to CI.
+- Cypress works locally. Serve the finished build in the background on a free port, wait until it answers, and
+  run only the relevant specs; stop the server afterwards:
+
+  ```bash
+  corepack yarn build
+  npx --yes serve@latest out -l 3177
+  node_modules/.bin/cypress run --config baseUrl=http://localhost:3177,video=false --spec cypress/e2e/nav.cy.js
+  ```
+
+  `walkthrough.cy.js` visits every article and is slow; normally leave it to CI.
 
 ### Quirks
 

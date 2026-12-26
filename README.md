@@ -10,7 +10,7 @@ Application uses [Next.js](https://nextjs.org/) with Static Site Generation (SSG
 Start the development server and open your browser at `http://localhost:3000`:
 
 ```
-npm run dev
+corepack yarn dev
 ```
 
 ## Production
@@ -18,13 +18,13 @@ npm run dev
 Production build generates a fully static website. All pages are rendered at build time.
 
 ```
-npm run build
+corepack yarn build
 ```
 
 The complete static site is output to the `out` directory. To serve it locally:
 
 ```
-npm run start
+corepack yarn start
 ```
 
 ## Tests
@@ -32,7 +32,7 @@ npm run start
 End-to-end tests use [Cypress](https://www.cypress.io/):
 
 ```
-npm test
+corepack yarn test
 ```
 
 ## Deploy
