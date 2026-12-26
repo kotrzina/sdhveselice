@@ -55,7 +55,7 @@ export class Article20240607 extends Article {
                 </ul>
 
                 <h2>Plakát:</h2>
-                <img width="100%" src="/articles/pout_2024.webp" alt="Plakát na Pouť"/>
+                <img width="100%" src="/articles/pout_2024.webp" alt="Plakát na Pouť" loading="lazy"/>
             </>
         )
     }

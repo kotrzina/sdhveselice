@@ -40,7 +40,7 @@ export class Article20160826 extends Article {
                 <p>Zve: společenství Kotržiny</p>
 
                 <h2>Plakát:</h2>
-                <img width="40%" src="/articles/plakat-konec-prazdnin-2016.jpg" alt="Plakát"/>
+                <img width="40%" src="/articles/plakat-konec-prazdnin-2016.jpg" alt="Plakát" loading="lazy"/>
             </>
         )
     }

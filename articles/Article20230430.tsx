@@ -70,7 +70,7 @@ export class Article20230430 extends Article {
                 <p>Neděle bude již tradičně spojena s posezením u dobrého jídla a piva.</p>
 
                 <h2>Plakát:</h2>
-                <img width="100%" src="/articles/plakat-pout-2023.webp" alt="Pozvánka na Pouť"/>
+                <img width="100%" src="/articles/plakat-pout-2023.webp" alt="Pozvánka na Pouť" loading="lazy"/>
             </>
         )
     }

@@ -9,6 +9,8 @@ import listStyle from './pageList.module.css'
 import Head from "next/head";
 
 const itemsPerPage = 10
+// thumbnails visible without scrolling; the rest is lazy-loaded
+const eagerThumbnails = 2
 
 type ArticleListItem = {
     title: string
@@ -43,7 +45,8 @@ const ArticleListPage = (props: Props) => {
                                 <Row>
                                     <Col lg={4}>
                                         <Link href={getArticleLink(article)} passHref>
-                                            <Image alt={"Ilustrační obrázek pro " + article.title} src={article.image} thumbnail width={"100%"}/>
+                                            <Image alt={"Ilustrační obrázek pro " + article.title} src={article.image} thumbnail width={"100%"}
+                                                   loading={k < eagerThumbnails ? undefined : "lazy"} decoding="async"/>
                                         </Link>
                                     </Col>
                                     <Col lg={8}>
