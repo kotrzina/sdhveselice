@@ -42,10 +42,6 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
 - `next build` / `next dev` rewrite `next-env.d.ts` (adds an import of `.next/types/…`). Don't commit that:
   `git checkout next-env.d.ts`.
 - `next dev` writes `AGENTS.md` into the repo root. It is in `.gitignore`.
-- Next 16.4.2 has a known security advisory and nags about it: a run of `next build`/`next dev` can end with
-  `SecurityFatalError` (build output complete, exit code non-zero) or stop at an upgrade message. Run the
-  command again and it continues. CI is not affected. Upgrading Next is a separate task, not part of
-  content work.
 - zsh: unquoted variables don't word-split; use arrays or list files literally.
 
 ## CI and deploy
