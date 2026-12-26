@@ -33,6 +33,8 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
   PATH on botel — use `corepack yarn <cmd>` (or `npx next …` for one-off Next commands).
 - `corepack yarn lint` — ESLint (`eslint-config-next`: core-web-vitals + typescript) over all JS/TS files; warnings
   fail it too.
+- `corepack yarn check:images` — every referenced image exists and is at most 400 kB, see
+  [tasks/photos.md](tasks/photos.md).
 - `corepack yarn build` — must pass; prints the generated routes. Type errors fail it.
 - `corepack yarn dev` — dev server on :3000 (pick another port with `npx next dev -p <port>` if taken).
 - Cypress works locally. Serve the finished build in the background on a free port, wait until it answers, and
@@ -56,8 +58,8 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
 ## CI and deploy
 
 - GitHub Actions `.github/workflows/cypress.yml` runs on every PR commit and on pushes to `main`, so each PR
-  commit gets one run. It has two parallel jobs: `lint` (`yarn lint`) and `cypress-run` (all specs in Chrome
-  against `yarn start:ci`). Check with `gh pr checks <n> -R kotrzina/sdhveselice`.
+  commit gets one run. It has two parallel jobs: `lint` (`yarn lint`, `yarn check:images`) and
+  `cypress-run` (all specs in Chrome against `yarn start:ci`). Check with `gh pr checks <n> -R kotrzina/sdhveselice`.
 - Cloudflare Pages builds and deploys `main` automatically after merge; there is nothing to deploy by hand.
 - Every PR also gets a Cloudflare Pages preview (check `Cloudflare Pages`); the bot comments the preview URLs
   (`https://<hash>.sdhveselice.pages.dev` and a branch URL). Use it to look at the result in a browser.

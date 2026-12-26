@@ -8,6 +8,7 @@
     "start": "npx serve@latest out",
     "start:ci": "next build && npx serve@latest out",
     "lint": "eslint . --max-warnings 0",
+    "check:images": "node scripts/check-images.mjs",
     "test": "cypress run",
     "cypress": "cypress open",
     "article": "node createArticle.mjs"

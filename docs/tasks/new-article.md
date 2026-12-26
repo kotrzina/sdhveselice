@@ -14,7 +14,7 @@
    ([photos.md](photos.md)).
 5. If the event is in the calendar, set its `link` to `/clanek/<slug>/` in `data/events.ts`
    ([events-calendar.md](events-calendar.md)).
-6. `corepack yarn lint` and `corepack yarn build`; check the new route is in the build output and look at
+6. `corepack yarn lint`, `corepack yarn check:images` and `corepack yarn build`; check the new route is in the build output and look at
    `out/clanek/<slug>/index.html` (or the dev server).
 7. `git checkout next-env.d.ts`, commit (`Add article: <English title>`), push, open the PR.
 
