@@ -47,8 +47,9 @@ Branch names: short, kebab-case, by topic (`clanek-strasidelny-les-2026`, `ci-cy
 
 ## CI and deploy
 
-- GitHub Actions `.github/workflows/cypress.yml` runs Cypress on every push and PR (Chrome, `yarn start:ci`),
-  so a PR shows `cypress-run` twice. Check with `gh pr checks <n> -R kotrzina/sdhveselice`.
+- GitHub Actions `.github/workflows/cypress.yml` runs on every PR commit and on pushes to `main`, so each PR
+  commit gets one run. It has two parallel jobs: `lint` (`yarn lint`) and `cypress-run` (all specs in Chrome
+  against `yarn start:ci`). Check with `gh pr checks <n> -R kotrzina/sdhveselice`.
 - Cloudflare Pages builds and deploys `main` automatically after merge; there is nothing to deploy by hand.
 - Every PR also gets a Cloudflare Pages preview (check `Cloudflare Pages`); the bot comments the preview URLs
   (`https://<hash>.sdhveselice.pages.dev` and a branch URL). Use it to look at the result in a browser.
