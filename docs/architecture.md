@@ -12,7 +12,7 @@ All visible text is Czech.
 | `/novinky/<n>/` | `pages/novinky/[page]/index.tsx` | all articles, newest first, 10 per page |
 | `/clanek/<slug>/` | `pages/clanek/[slug]/index.tsx` | one article |
 | `/akce/` | `pages/akce/index.tsx` | `data/events.ts` |
-| `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-08-11 (results of the 1996–2010 races) |
+| `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-07-11 (results of the 1996–2010 races) |
 | `/vybor/` | `pages/vybor/index.tsx` | committee members, hardcoded in `getStaticProps` |
 | `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
 | `/fotoarchiv/` | `pages/fotoarchiv/index.tsx` | how to register into the photo archive (Kukátko, `fotky.kotrzina.cz`); URL and Tomáš's contact hardcoded |
@@ -45,8 +45,8 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - The filename date is only an identifier. Order and display use `getPublishDate()`. They usually match, but
   an invitation rewritten into a report keeps its filename and gets a new publish date
   (e.g. `Article20260417.tsx` is dated 2026-06-14).
-- `getSlug()` is the URL (`/clanek/<slug>/`) and must be unique. `getArticleBySlug()` throws on a miss, which
-  fails the build.
+- `getSlug()` is the URL (`/clanek/<slug>/`) and must be unique; a duplicate fails the build
+  (`duplicate article slug "…"`). `getArticleBySlug()` throws on a miss, which fails the build too.
 - `getImage()` is the thumbnail on `/novinky/`; `getPreheader()` is the teaser on `/novinky/` and on the
   homepage.
 

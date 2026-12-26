@@ -44,7 +44,7 @@ export class Article20170122 extends Article {
     }
 
     getPublishDate(): Date {
-        return new Date(2017, 1, 22)
+        return new Date(2017, 0, 22)
     }
 
 }
