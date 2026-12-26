@@ -54,7 +54,8 @@ event handlers, no `next/link` behaviour (plain `<a>` is fine). Interactivity co
 
 `data/events.ts` exports `events2026: EventItem[]` (`dateLabel`, `title`, `link | null`, ISO `date`). Used by
 `components/EventsPanel/EventsPanel.tsx` (homepage) and `pages/akce/index.tsx`. Past events are greyed out on
-the client (date compared after mount, so the static HTML shows nothing as past). The year is hardcoded in the
+the client: `hooks/useToday.ts` returns the visitor's local date, and `null` in the static HTML, which therefore
+shows nothing as past. The year is hardcoded in the
 export name and in headings; see [tasks/events-calendar.md](tasks/events-calendar.md).
 
 ## Static files

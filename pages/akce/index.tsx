@@ -1,15 +1,11 @@
-import {useEffect, useState} from 'react';
 import Link from 'next/link';
 import Head from 'next/head';
 import css from './akce.module.css';
 import {events2026, EventItem} from '../../data/events';
+import {useToday} from '../../hooks/useToday';
 
 const AkcePage = () => {
-    const [today, setToday] = useState<string | null>(null);
-
-    useEffect(() => {
-        setToday(new Date().toISOString().slice(0, 10));
-    }, []);
+    const today = useToday();
 
     const isPast = (event: EventItem) => today !== null && event.date < today;
 
