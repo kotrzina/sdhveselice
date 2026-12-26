@@ -13,8 +13,6 @@ type Props = {
     // path of an image in public/
     image?: string
     type?: 'website' | 'article'
-    // ISO date
-    publishedTime?: string
 }
 
 /**
@@ -27,7 +25,6 @@ export const Seo = ({
     path,
     image = '/gallery/okrsek_2026/thumb.webp',
     type = 'website',
-    publishedTime,
 }: Props) => {
     const url = path === null ? null : SITE_URL + path
 
@@ -45,8 +42,6 @@ export const Seo = ({
             {url !== null && <link key="canonical" rel="canonical" href={url}/>}
             {url !== null && <meta key="og:url" property="og:url" content={url}/>}
             {url === null && <meta key="robots" name="robots" content="noindex"/>}
-            {publishedTime !== undefined &&
-                <meta key="article:published_time" property="article:published_time" content={publishedTime}/>}
         </Head>
     )
 };

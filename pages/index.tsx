@@ -3,8 +3,7 @@ import {Col, Row} from 'react-bootstrap';
 import {ArticleBar} from "../components/ArticleBar/ArticleBar";
 import {EventsPanel} from "../components/EventsPanel/EventsPanel";
 import {GetStaticPropsResult} from "next";
-import {getArticles, isRaceArticle} from "../articles/ArticleList";
-import {type ArticleDate, formatArticleDate} from "../articles/articleDate";
+import {getArticles} from "../articles/ArticleList";
 import {Seo} from "../components/Seo/Seo";
 import Link from "next/link";
 
@@ -13,7 +12,6 @@ type ArticleListItem = {
     title: string
     slug: string
     preheader: string | null
-    date: ArticleDate | null
 }
 
 type Props = {
@@ -89,7 +87,6 @@ export async function getStaticProps(): Promise<GetStaticPropsResult<Props>> {
             title: article.getTitle(),
             slug: article.getSlug(),
             preheader: article.getPreheader(),
-            date: isRaceArticle(article) ? null : formatArticleDate(article.getPublishDate()),
         }
     })
 

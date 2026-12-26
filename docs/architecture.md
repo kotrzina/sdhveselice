@@ -12,7 +12,7 @@ All visible text is Czech.
 | `/novinky/<n>/` | `pages/novinky/[page]/index.tsx` | all articles, newest first, 10 per page |
 | `/clanek/<slug>/` | `pages/clanek/[slug]/index.tsx` | one article |
 | `/akce/` | `pages/akce/index.tsx` | `data/events.ts` |
-| `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-07-11 (results of the 1996–2010 races) |
+| `/zavody/` | `pages/zavody/index.tsx` | `getRacesArticles()`: articles published on or before 2013-08-11 (results of the 1996–2010 races) |
 | `/vybor/` | `pages/vybor/index.tsx` | committee members, hardcoded in `getStaticProps` |
 | `/kontakty/` | `pages/kontakty/index.tsx` | contacts, hardcoded in the component |
 | `/fotoarchiv/` | `pages/fotoarchiv/index.tsx` | how to register into the photo archive (Kukátko, `fotky.kotrzina.cz`); URL and Tomáš's contact hardcoded |
@@ -42,8 +42,7 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
   shared links. `SITE_URL` is `https://sdhveselice.cz`; `path` must have a trailing slash.
 - `path={null}` is for the 404 page: `noindex`, no canonical URL. Next.js adds no `noindex` to the exported page itself.
 - `image` is a path in `public/`; the default is `/gallery/okrsek_2026/thumb.webp`.
-- Articles use `getImage()`, `getPreheader()` as the description and the publish date as `article:published_time`
-  (omitted for race articles). `getDescription()` in `pages/clanek/[slug]/index.tsx` makes a sentence from the title
+- Articles use `getImage()`, `getPreheader()` as the description. `getDescription()` in `pages/clanek/[slug]/index.tsx` makes a sentence from the title
   when the preheader is empty.
 - After `next build`, `yarn build` runs two scripts over `out/` (shared code in `scripts/out-pages.mjs`, which has its
   own copy of `SITE_URL`): `scripts/sitemap.mjs` writes `out/sitemap.xml` with every page except the 404, and
@@ -58,14 +57,10 @@ their own, to `/novinky/1/`. Local `serve out` ignores this file.
 - **Discovery is automatic.** `articles/ArticleList.tsx` loads every file matching `Article\d{8}.tsx` via
   `require.context` (supported by Turbopack and webpack; type in `require-context.d.ts`). There is no list to
   maintain. A file whose class name does not match fails the build with a clear error.
-- The filename date is only an identifier. Order and display use `getPublishDate()`. They often match, but
-  an invitation is dated by the event itself, not by the day it was published, and
-  an invitation rewritten into a report keeps its filename and gets a new publish date
+- The filename date is only an identifier. The order uses `getPublishDate()`. They often match, but an invitation rewritten into a report keeps its filename and gets a new publish date
   (e.g. `Article20260417.tsx` is dated 2026-06-14).
-- **The publish date is visible** on the homepage, on `/novinky/` and under the article's `<h1>`:
-  `formatArticleDate()` (`articles/articleDate.ts`) makes `{iso, label}` in `getStaticProps` and
-  `components/ArticleDate/ArticleDate.tsx` renders it as `<time>`. Race articles (`isRaceArticle()`) have artificial
-  dates that only set their order, so their pages pass `date: null` and show none.
+- **The publish date is never shown on the site**, on purpose; it only sets the order. In most articles before June
+  2025 it is a month late (0-based month). Don't correct those dates and don't display them.
 - `getSlug()` is the URL (`/clanek/<slug>/`) and must be unique; a duplicate fails the build
   (`duplicate article slug "…"`). `getArticleBySlug()` throws on a miss, which fails the build too.
 - **Use `ArticleList.tsx` only in `getStaticProps`/`getStaticPaths`** and pass plain objects to the component.
@@ -132,7 +127,6 @@ Older content is jpg/png; everything new is webp. Images are plain `<img>` / rea
 Cypress e2e in `cypress/e2e/`, run against the built site (`yarn start:ci` = build + `serve out` on :3000):
 
 - `nav.cy.js` — menu active states, brand link, one-line menu at 1200 px, hamburger at 1000 px, 404 page.
-- `dates.cy.js` — publish date on an article and in the news list, no date on a race article.
 - `lightbox.cy.js` — opening, keyboard, focus, swipe and closing of the lightbox. A click before hydration would
   leave the page, so `visitHydrated()` waits until the lightbox handles clicks.
 - `events.cy.js` — calendar on homepage and `/akce/`; **asserts concrete 2026 events**, so it changes with

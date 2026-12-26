@@ -1,7 +1,5 @@
 import * as React from 'react';
-import {getArticles, isRaceArticle} from "../../../articles/ArticleList";
-import {type ArticleDate as ArticleDateValue, formatArticleDate} from "../../../articles/articleDate";
-import {ArticleDate} from "../../../components/ArticleDate/ArticleDate";
+import {getArticles} from "../../../articles/ArticleList";
 import Link from "next/link"
 import {Col, Image, Pagination, Row} from 'react-bootstrap';
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
@@ -17,7 +15,6 @@ type ArticleListItem = {
     slug: string
     image: string
     preheader: string | null
-    date: ArticleDateValue | null
 }
 
 type Props = {
@@ -55,7 +52,6 @@ const ArticleListPage = (props: Props) => {
                                         <Link href={getArticleLink(article)}>
                                             <h2>{article.title}</h2>
                                         </Link>
-                                        <ArticleDate date={article.date}/>
                                         <p>{article.preheader}</p>
                                     </Col>
                                 </Row>
@@ -98,7 +94,6 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
             slug: article.getSlug(),
             image: article.getImage(),
             preheader: article.getPreheader(),
-            date: isRaceArticle(article) ? null : formatArticleDate(article.getPublishDate()),
         }
     })
 

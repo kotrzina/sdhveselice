@@ -28,17 +28,15 @@ ArticleList.forEach(article => {
  * Returns articles sorted by publish date, newest first
  */
 export function getArticles(): Array<Article> {
-    // reversed first: on equal dates the later file wins, so a report comes before its invitation
-    return [...ArticleList].reverse().sort((a, b) => b.getPublishDate().getTime() - a.getPublishDate().getTime());
+    return [...ArticleList].sort((a, b) => b.getPublishDate().getTime() - a.getPublishDate().getTime());
 }
 
 /**
  * Tells whether the article holds results of the firefighters competition in Veselice (1996-2010).
- * These are the articles published on or before 2013-07-11. Their publish dates are artificial
- * (they only set the order), so they must not be shown.
+ * These are the articles published on or before 2013-08-11.
  */
 export function isRaceArticle(article: Article): boolean {
-    return article.getPublishDate() <= new Date(2013, 6, 11)
+    return article.getPublishDate() <= new Date(2013, 7, 11)
 }
 
 /**

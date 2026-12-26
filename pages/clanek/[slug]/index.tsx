@@ -1,13 +1,11 @@
 import type {Article} from "../../../articles/Article";
 import {getArticleBySlug, getArticles, isRaceArticle} from "../../../articles/ArticleList";
-import {type ArticleDate as ArticleDateValue, formatArticleDate} from "../../../articles/articleDate";
 import {GetStaticPathsResult, GetStaticPropsContext, GetStaticPropsResult} from "next";
 import {Col, Row} from "react-bootstrap";
 import {Seo} from "../../../components/Seo/Seo";
 import * as React from "react";
 import {useRef} from "react";
 import Lightbox from "../../../components/Lightbox/Lightbox";
-import {ArticleDate} from "../../../components/ArticleDate/ArticleDate";
 
 
 type Props = {
@@ -15,7 +13,6 @@ type Props = {
     slug: string
     description: string
     image: string
-    date: ArticleDateValue | null
     content: string
 };
 
@@ -30,12 +27,10 @@ const ArticlePage = (props: Props) => {
                 path={`/clanek/${props.slug}/`}
                 image={props.image}
                 type="article"
-                publishedTime={props.date?.iso}
             />
             <Row>
                 <Col lg={12}>
                     <h1>{props.title}</h1>
-                    <ArticleDate date={props.date}/>
                 </Col>
             </Row>
             <Row>
@@ -85,7 +80,6 @@ export async function getStaticProps(context: GetStaticPropsContext): Promise<Ge
             slug: article.getSlug(),
             description: getDescription(article),
             image: article.getImage(),
-            date: isRaceArticle(article) ? null : formatArticleDate(article.getPublishDate()),
             content: renderedContent,
         },
     }

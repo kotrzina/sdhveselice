@@ -5,7 +5,7 @@
 1. Branch from fresh upstream ([workflow.md](../workflow.md)).
 2. Create the file: `corepack yarn article YYYY-MM-DD` (date optional, default today) writes
    `articles/ArticleYYYYMMDD.tsx` from `articles/ArticleTemplate.tsx.template` with the class name and
-   `getPublishDate()` filled in. Date = the event date, for a report and an invitation alike (last day for a range). It
+   `getPublishDate()` filled in. Date = the event date for a report, the publish date for an invitation. It
    refuses to overwrite an existing file; then pick another free date close to it (the filename is only an
    identifier) and fix `getPublishDate()` by hand. Copying a recent article is fine too — rename file and class.
 3. Fill in the getters (see the reference below). Nothing else needs registering — `ArticleList.tsx` finds the
@@ -35,8 +35,8 @@ export class Article20261003 extends Article {
 }
 ```
 
-- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here, and the date
-  is visible on the site (homepage, `/novinky/`, under the article title), so check it in the built page.
+- **`new Date(y, m, d)` month is 0-based**: October = 9, November = 10. The most likely mistake here. The date
+  is not shown on the site, it only sets the order of articles.
 - Slug: lowercase ASCII, no diacritics, words joined by `-`, usually ends with the year
   (`paleni-carodejnic-2026`, `valna-hromada-za-rok-2025`). Never change the slug of a published article —
   the calendar, other articles and outside links point to it.
